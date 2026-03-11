@@ -1,154 +1,219 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
+
 <meta charset="UTF-8">
-<title>Huawei Serial Utility – By Rio Networks v1.0</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Huawei Serial Utility – By Rio Networks v1.5</title>
 
 <style>
-:root {
-    --blue-dark: #020a7a;
-    --blue-main: #0b1fb8;
-    --blue-light: #2f6bff;
-    --white: #ffffff;
-    --gray-light: #f1f5f9;
-    --text-dark: #0f172a;
+
+:root{
+--blue-dark:#020a7a;
+--blue-main:#0b1fb8;
+--blue-light:#2f6bff;
+--white:#ffffff;
+--gray-light:#f1f5f9;
+--text-dark:#0f172a;
 }
 
-* {
-    box-sizing: border-box;
-    font-family: "Segoe UI", Roboto, Arial, sans-serif;
+*{
+box-sizing:border-box;
+font-family:"Segoe UI",Roboto,Arial,sans-serif;
 }
 
-body {
-    margin: 0;
-    height: 100vh;
-    background: linear-gradient(135deg, var(--blue-dark), var(--blue-main));
-    display: flex;
-    align-items: center;
-    justify-content: center;
+body{
+margin:0;
+min-height:100vh;
+background:linear-gradient(135deg,var(--blue-dark),var(--blue-main));
+display:flex;
+align-items:center;
+justify-content:center;
+padding:20px;
 }
 
-/* Card principal */
-.card {
-    background: var(--white);
-    width: 420px;
-    border-radius: 16px;
-    padding: 25px 28px;
-    box-shadow: 0 25px 60px rgba(0,0,0,0.35);
+/* CARD DESKTOP */
+
+.card{
+background:var(--white);
+width:420px;
+max-width:420px;
+border-radius:16px;
+padding:25px 28px;
+box-shadow:0 25px 60px rgba(0,0,0,0.35);
 }
 
-/* Header com logo */
-.header {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    margin-bottom: 18px;
+/* HEADER */
+
+.header{
+display:flex;
+align-items:center;
+gap:12px;
+margin-bottom:18px;
 }
 
-.logo {
-    width: 42px;
-    height: 42px;
+.logo{
+width:42px;
+height:42px;
+border-radius:6px;
 }
 
-.header-text h1 {
-    font-size: 18px;
-    margin: 0;
-    color: var(--blue-main);
+.header-text h1{
+font-size:18px;
+margin:0;
+color:var(--blue-main);
 }
 
-.header-text span {
-    font-size: 12px;
-    color: #475569;
+.header-text span{
+font-size:12px;
+color:#475569;
 }
 
-/* Seções */
-.section {
-    margin-top: 16px;
+/* SECTIONS */
+
+.section{
+margin-top:16px;
 }
 
-.label {
-    font-size: 13px;
-    font-weight: 600;
-    color: #334155;
-    margin-bottom: 6px;
+.label{
+font-size:13px;
+font-weight:600;
+color:#334155;
+margin-bottom:6px;
 }
 
-/* Botões ONU / ONT */
-.toggle {
-    display: flex;
-    gap: 10px;
+/* TOGGLE */
+
+.toggle{
+display:flex;
+gap:10px;
 }
 
-.toggle button {
-    flex: 1;
-    padding: 11px;
-    border-radius: 10px;
-    border: 2px solid var(--blue-main);
-    background: transparent;
-    color: var(--blue-main);
-    font-weight: 600;
-    cursor: pointer;
-    transition: 0.25s;
+.toggle button{
+flex:1;
+padding:11px;
+border-radius:10px;
+border:2px solid var(--blue-main);
+background:transparent;
+color:var(--blue-main);
+font-weight:600;
+cursor:pointer;
+transition:0.25s;
 }
 
-.toggle button.active {
-    background: linear-gradient(135deg, var(--blue-main), var(--blue-light));
-    color: white;
+.toggle button.active{
+background:linear-gradient(135deg,var(--blue-main),var(--blue-light));
+color:white;
 }
 
-/* Input */
-input {
-    width: 100%;
-    padding: 12px;
-    border-radius: 10px;
-    border: 1px solid #cbd5e1;
-    font-size: 14px;
-    background: var(--gray-light);
+/* INPUT */
+
+input{
+width:100%;
+padding:12px;
+border-radius:10px;
+border:1px solid #cbd5e1;
+font-size:14px;
+background:var(--gray-light);
 }
 
-input:enabled {
-    background: white;
+input:enabled{
+background:white;
 }
 
-/* Botão converter */
-button.convert {
-    width: 100%;
-    margin-top: 20px;
-    padding: 13px;
-    background: linear-gradient(135deg, var(--blue-main), var(--blue-light));
-    color: white;
-    border: none;
-    border-radius: 12px;
-    font-size: 15px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: 0.25s;
+/* BUTTON */
+
+button.convert{
+width:100%;
+margin-top:20px;
+padding:13px;
+background:linear-gradient(135deg,var(--blue-main),var(--blue-light));
+color:white;
+border:none;
+border-radius:12px;
+font-size:15px;
+font-weight:600;
+cursor:pointer;
+transition:0.25s;
 }
 
-button.convert:hover {
-    filter: brightness(1.1);
+button.convert:hover{
+filter:brightness(1.1);
 }
 
-/* Resultado */
-.result {
-    margin-top: 18px;
-    padding: 14px;
-    background: #f8fafc;
-    border-radius: 10px;
-    border: 1px dashed #94a3b8;
-    text-align: center;
-    font-family: monospace;
-    font-size: 15px;
-    color: var(--text-dark);
+/* RESULT */
+
+.result{
+margin-top:18px;
+padding:14px;
+background:#f8fafc;
+border-radius:10px;
+border:1px dashed #94a3b8;
+text-align:center;
+font-family:monospace;
+font-size:15px;
+color:var(--text-dark);
+word-break:break-all;
 }
 
-/* Rodapé */
-.footer {
-    margin-top: 18px;
-    text-align: center;
-    font-size: 11px;
-    color: #64748b;
+/* FOOTER */
+
+.footer{
+margin-top:18px;
+text-align:center;
+font-size:11px;
+color:#64748b;
 }
+
+/* MOBILE MODE */
+
+@media (max-width:700px){
+
+body{
+align-items:flex-start;
+padding:0;
+}
+
+.card{
+width:100%;
+max-width:100%;
+min-height:100vh;
+border-radius:0;
+padding:28px;
+box-shadow:none;
+}
+
+.header-text h1{
+font-size:20px;
+}
+
+.toggle button{
+font-size:16px;
+padding:14px;
+}
+
+input{
+font-size:18px;
+padding:14px;
+}
+
+button.convert{
+font-size:18px;
+padding:16px;
+}
+
+.result{
+font-size:18px;
+padding:18px;
+}
+
+.footer{
+font-size:12px;
+}
+
+}
+
 </style>
 </head>
 
@@ -156,91 +221,106 @@ button.convert:hover {
 
 <div class="card">
 
-    <!-- Header -->
-    <div class="header">
-        <img
-            class="logo"
-            src="https://lh3.googleusercontent.com/p/AF1QipPvq__EYy8oAc68n8J5dsiIUg5AuQx7YgjZh9xl=w243-h244-n-k-no-nu"
-            alt="Rio Networks Logo">
-        <div class="header-text">
-            <h1>Huawei Serial Utility</h1>
-            <span>By Rio Networks v1.0</span>
-        </div>
-    </div>
+<div class="header">
+<img class="logo"
+src="https://lh3.googleusercontent.com/p/AF1QipPvq__EYy8oAc68n8J5dsiIUg5AuQx7YgjZh9xl=w243-h244-n-k-no-nu">
 
-    <!-- Tipo -->
-    <div class="section">
-        <div class="label">Tipo de Equipamento</div>
-        <div class="toggle">
-            <button id="onu" onclick="selectType('ONU')">ONU</button>
-            <button id="ont" onclick="selectType('ONT')">ONT</button>
-        </div>
-    </div>
+<div class="header-text">
+<h1>Huawei Serial Utility</h1>
+<span>By Rio Networks v1.0</span>
+</div>
+</div>
 
-    <!-- Serial -->
-    <div class="section">
-        <div class="label">Serial Numérico GPON</div>
-        <input
-            type="text"
-            id="serial"
-            placeholder="Ex: 4857544397FC3DA0"
-            disabled
-            maxlength="16">
-    </div>
+<div class="section">
+<div class="label">Tipo de Equipamento</div>
 
-    <!-- Converter -->
-    <button class="convert" onclick="converter()">Converter</button>
+<div class="toggle">
+<button id="onu" onclick="selectType('ONU')">ONU</button>
+<button id="ont" onclick="selectType('ONT')">ONT</button>
+</div>
 
-    <!-- Resultado -->
-    <div class="section">
-        <div class="label">Serial Convertido – Padrão Huawei</div>
-        <div class="result" id="resultado">—</div>
-    </div>
+</div>
 
-    <!-- Rodapé -->
-    <div class="footer">
-        © 2026 Rio Networks • Huawei GPON Tools
-    </div>
+<div class="section">
+
+<div class="label">Serial Numérico GPON</div>
+
+<input
+type="text"
+id="serial"
+placeholder="Ex: 4857544397FC3DA0"
+maxlength="16"
+disabled>
+
+</div>
+
+<button class="convert" onclick="converter()">Converter</button>
+
+<div class="section">
+
+<div class="label">Serial Convertido – Padrão Huawei</div>
+
+<div class="result" id="resultado">—</div>
+
+</div>
+
+<div class="footer">
+© 2026 Rio Networks • Huawei GPON Tools
+</div>
 
 </div>
 
 <script>
-let tipoSelecionado = "";
 
-function selectType(tipo) {
-    tipoSelecionado = tipo;
+let tipoSelecionado="";
 
-    document.getElementById("onu").classList.remove("active");
-    document.getElementById("ont").classList.remove("active");
+function selectType(tipo){
 
-    document.getElementById(tipo.toLowerCase()).classList.add("active");
+tipoSelecionado=tipo;
 
-    const input = document.getElementById("serial");
-    input.disabled = false;
-    input.focus();
+document.getElementById("onu").classList.remove("active");
+document.getElementById("ont").classList.remove("active");
+
+document.getElementById(tipo.toLowerCase()).classList.add("active");
+
+const input=document.getElementById("serial");
+
+input.disabled=false;
+input.focus();
+
 }
 
-function converter() {
-    const serial = document.getElementById("serial").value.trim().toUpperCase();
-    const resultado = document.getElementById("resultado");
+function converter(){
 
-    if (!tipoSelecionado) {
-        resultado.innerText = "Selecione ONU ou ONT";
-        return;
-    }
+const serial=document.getElementById("serial").value.trim().toUpperCase();
+const resultado=document.getElementById("resultado");
 
-    if (serial.length !== 16 || !/^[0-9A-F]+$/.test(serial)) {
-        resultado.innerText = "Serial inválido";
-        return;
-    }
+if(!tipoSelecionado){
 
-    let ascii = "";
-    for (let i = 0; i < 8; i += 2) {
-        ascii += String.fromCharCode(parseInt(serial.substr(i, 2), 16));
-    }
+resultado.innerText="Selecione ONU ou ONT";
+return;
 
-    resultado.innerText = ascii + serial.substr(8);
 }
+
+if(serial.length!==16 || !/^[0-9A-F]+$/.test(serial)){
+
+resultado.innerText="Serial inválido";
+return;
+
+}
+
+let ascii="";
+
+for(let i=0;i<8;i+=2){
+
+ascii+=String.fromCharCode(parseInt(serial.substr(i,2),16));
+
+}
+
+resultado.innerText=ascii+serial.substr(8);
+
+}
+
 </script>
 
 </body>
