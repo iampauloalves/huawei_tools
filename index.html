@@ -1,327 +1,814 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Huawei Serial Utility – By Rio Networks v1.5</title>
-
+<title>Rio Networks — Suporte & Consultoria para Provedores e Empresas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@300;400;600;700;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
-
-:root{
---blue-dark:#020a7a;
---blue-main:#0b1fb8;
---blue-light:#2f6bff;
---white:#ffffff;
---gray-light:#f1f5f9;
---text-dark:#0f172a;
+:root {
+  --blue-deep: #020B18;
+  --blue-dark: #040F20;
+  --blue-mid: #0A2240;
+  --blue-accent: #0D5BDB;
+  --blue-bright: #1A7FFF;
+  --blue-glow: #3B9EFF;
+  --lime: #A8FF00;
+  --white: #F0F6FF;
+  --white-dim: #8BA8C8;
+  --border: rgba(26,127,255,0.18);
+  --glass: rgba(10,34,64,0.6);
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { background: var(--blue-deep); color: var(--white); font-family: 'Exo 2', sans-serif; overflow-x: hidden; }
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: var(--blue-dark); }
+::-webkit-scrollbar-thumb { background: var(--blue-accent); border-radius: 3px; }
+body::before {
+  content: ''; position: fixed; inset: 0;
+  background-image: linear-gradient(rgba(26,127,255,0.04) 1px, transparent 1px),
+                    linear-gradient(90deg, rgba(26,127,255,0.04) 1px, transparent 1px);
+  background-size: 60px 60px; pointer-events: none; z-index: 0;
 }
 
-*{
-box-sizing:border-box;
-font-family:"Segoe UI",Roboto,Arial,sans-serif;
+/* ── NAV ── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+  padding: 0 5%; height: 72px;
+  display: flex; align-items: center; justify-content: space-between;
+  background: rgba(2,11,24,0.95); backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
 }
-
-body{
-margin:0;
-min-height:100vh;
-background:linear-gradient(135deg,var(--blue-dark),var(--blue-main));
-display:flex;
-align-items:center;
-justify-content:center;
-padding:20px;
+.nav-logo { display: flex; align-items: center; gap: 12px; cursor: pointer; }
+.logo-mark {
+  width: 40px; height: 40px; background: var(--blue-accent);
+  clip-path: polygon(50% 0%,100% 25%,100% 75%,50% 100%,0% 75%,0% 25%);
+  display: flex; align-items: center; justify-content: center;
+  animation: logoGlow 4s ease-in-out infinite alternate;
 }
+.logo-mark::after { content:''; width:16px; height:16px; background:var(--lime); clip-path:polygon(50% 0%,100% 25%,100% 75%,50% 100%,0% 75%,0% 25%); }
+@keyframes logoGlow { 0%{filter:drop-shadow(0 0 6px var(--blue-bright))} 100%{filter:drop-shadow(0 0 16px var(--lime))} }
+.logo-text { font-size:1.25rem; font-weight:900; letter-spacing:.08em; text-transform:uppercase; }
+.logo-text span { color:var(--lime); }
 
-/* CARD DESKTOP */
-
-.card{
-background:var(--white);
-width:420px;
-max-width:420px;
-border-radius:16px;
-padding:25px 28px;
-box-shadow:0 25px 60px rgba(0,0,0,0.35);
+.nav-links { display:flex; gap:4px; list-style:none; position:relative; }
+.nav-links > li { position:relative; }
+.nav-links a {
+  color:var(--white-dim); text-decoration:none; font-size:.83rem; font-weight:600;
+  letter-spacing:.1em; text-transform:uppercase; padding:8px 14px; border-radius:4px;
+  border:1px solid transparent; transition:all .2s; cursor:pointer; display:flex;
+  align-items:center; gap:5px; white-space:nowrap;
 }
+.nav-links a:hover, .nav-links a.al { color:var(--lime); border-color:rgba(168,255,0,.35); background:rgba(168,255,0,.06); }
+.nav-cta { background:var(--blue-accent) !important; color:var(--white) !important; border-color:var(--blue-accent) !important; }
+.nav-cta:hover { background:var(--blue-bright) !important; border-color:var(--blue-bright) !important; color:var(--white) !important; }
 
-/* HEADER */
-
-.header{
-display:flex;
-align-items:center;
-gap:12px;
-margin-bottom:18px;
+/* DROPDOWN */
+.has-drop:hover .dropdown { display:flex; }
+.dropdown {
+  display:none; flex-direction:column; gap:2px;
+  position:absolute; top:calc(100% + 8px); left:0;
+  background:rgba(4,15,32,0.98); backdrop-filter:blur(20px);
+  border:1px solid var(--border); border-radius:10px;
+  padding:8px; min-width:220px; z-index:300;
+  box-shadow:0 20px 40px rgba(0,0,0,0.4);
 }
-
-.logo{
-width:42px;
-height:42px;
-border-radius:6px;
+.dropdown a {
+  padding:10px 14px; border-radius:6px; font-size:.8rem;
+  border:1px solid transparent; display:flex; align-items:center; gap:10px;
 }
+.dropdown a .dico { font-size:1rem; }
+.dropdown a:hover { color:var(--lime); border-color:rgba(168,255,0,.25); background:rgba(168,255,0,.05); }
+.drop-arrow { font-size:.6rem; opacity:.7; transition:transform .2s; }
+.has-drop:hover .drop-arrow { transform:rotate(180deg); }
 
-.header-text h1{
-font-size:18px;
-margin:0;
-color:var(--blue-main);
+.hamburger { display:none; flex-direction:column; gap:5px; cursor:pointer; background:none; border:none; padding:4px; }
+.hamburger span { display:block; width:24px; height:2px; background:var(--white); border-radius:2px; transition:all .3s; }
+.hamburger.open span:nth-child(1) { transform:translateY(7px) rotate(45deg); }
+.hamburger.open span:nth-child(2) { opacity:0; }
+.hamburger.open span:nth-child(3) { transform:translateY(-7px) rotate(-45deg); }
+.mmenu {
+  display:none; position:fixed; top:72px; left:0; right:0;
+  background:rgba(4,15,32,0.98); backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border); padding:20px 5%;
+  flex-direction:column; gap:4px; z-index:199;
 }
-
-.header-text span{
-font-size:12px;
-color:#475569;
+.mmenu.open { display:flex; }
+.mmenu a {
+  color:var(--white-dim); text-decoration:none; font-size:.93rem; font-weight:600;
+  letter-spacing:.1em; text-transform:uppercase; padding:11px 16px;
+  border-radius:6px; border:1px solid transparent; transition:all .2s; cursor:pointer;
+  display:flex; align-items:center; gap:8px;
 }
+.mmenu a:hover { color:var(--lime); border-color:var(--lime); }
+.mmenu .msub { padding-left:32px; font-size:.82rem; opacity:.85; }
+.msep { height:1px; background:var(--border); margin:6px 0; }
 
-/* SECTIONS */
+/* ── PAGES ── */
+.page { display:none; position:relative; z-index:1; min-height:100vh; flex-direction:column; align-items:flex-start; padding:110px 5% 80px; gap:60px; }
+.page.show { display:flex; }
+#page-hero { align-items:center; text-align:center; gap:0; overflow:hidden; }
 
-.section{
-margin-top:16px;
+/* ── HERO ── */
+.hero-bg { position:absolute; inset:0; background:radial-gradient(ellipse 80% 60% at 50% 0%,rgba(13,91,219,0.35) 0%,transparent 65%),radial-gradient(ellipse 50% 40% at 80% 80%,rgba(168,255,0,0.08) 0%,transparent 60%); }
+.orb { position:absolute; border-radius:50%; filter:blur(80px); animation:orbF 8s ease-in-out infinite alternate; }
+.o1{width:500px;height:500px;top:-100px;left:-100px;background:rgba(13,91,219,.15);}
+.o2{width:400px;height:400px;bottom:0;right:-100px;background:rgba(168,255,0,.07);animation-delay:-3s;}
+.o3{width:250px;height:250px;top:50%;left:60%;background:rgba(59,158,255,.12);animation-delay:-5s;}
+@keyframes orbF { 0%{transform:translate(0,0) scale(1)} 100%{transform:translate(30px,20px) scale(1.1)} }
+.hero-badge { display:inline-flex; align-items:center; gap:8px; border:1px solid rgba(168,255,0,.4); background:rgba(168,255,0,.05); border-radius:100px; padding:6px 18px; font-family:'JetBrains Mono',monospace; font-size:.72rem; letter-spacing:.15em; color:var(--lime); margin-bottom:32px; }
+.dot { width:7px;height:7px;border-radius:50%;background:var(--lime);animation:pulse 2s ease-in-out infinite; }
+@keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.4;transform:scale(.7)} }
+.hero-title { font-size:clamp(2.6rem,6vw,5.5rem); font-weight:900; line-height:1.05; letter-spacing:-.02em; margin-bottom:28px; }
+.ac{color:var(--blue-bright);} .lm{color:var(--lime);}
+.hero-sub { max-width:680px; font-size:clamp(1rem,2vw,1.2rem); font-weight:300; color:var(--white-dim); line-height:1.7; margin:0 auto 48px; }
+.hero-actions { display:flex; flex-wrap:wrap; gap:16px; justify-content:center; margin-bottom:72px; }
+.btn-p { padding:16px 40px; background:var(--blue-accent); color:var(--white); font-family:'Exo 2',sans-serif; font-weight:700; font-size:1rem; letter-spacing:.08em; text-transform:uppercase; border:none; border-radius:6px; cursor:pointer; transition:all .3s; }
+.btn-p:hover { background:var(--blue-bright); transform:translateY(-2px); box-shadow:0 10px 40px rgba(13,91,219,.5); }
+.btn-o { padding:16px 40px; background:transparent; color:var(--lime); font-family:'Exo 2',sans-serif; font-weight:700; font-size:1rem; letter-spacing:.08em; text-transform:uppercase; border:2px solid var(--lime); border-radius:6px; cursor:pointer; transition:all .3s; }
+.btn-o:hover { background:rgba(168,255,0,.1); transform:translateY(-2px); box-shadow:0 10px 40px rgba(168,255,0,.2); }
+.stats-bar { display:flex; flex-wrap:wrap; border:1px solid var(--border); border-radius:12px; overflow:hidden; background:var(--glass); backdrop-filter:blur(12px); width:100%; max-width:860px; }
+.si{flex:1;min-width:140px;padding:28px 24px;text-align:center;border-right:1px solid var(--border);}
+.si:last-child{border-right:none;}
+.sn{font-size:2.2rem;font-weight:900;color:var(--lime);font-family:'JetBrains Mono',monospace;line-height:1;}
+.sl{font-size:.75rem;font-weight:600;color:var(--white-dim);letter-spacing:.12em;text-transform:uppercase;margin-top:6px;}
+
+/* ── SECTION HEADER ── */
+.ph{width:100%;max-width:1100px;margin:0 auto;}
+.stag{display:inline-flex;align-items:center;gap:8px;font-family:'JetBrains Mono',monospace;font-size:.72rem;letter-spacing:.18em;color:var(--lime);text-transform:uppercase;margin-bottom:16px;}
+.stag::before{content:'';display:block;width:24px;height:2px;background:var(--lime);}
+.stitle{font-size:clamp(2rem,4vw,3.4rem);font-weight:900;line-height:1.1;letter-spacing:-.02em;margin-bottom:20px;}
+.sdesc{font-size:1.1rem;font-weight:300;color:var(--white-dim);line-height:1.75;max-width:640px;}
+
+/* ── CARDS ── */
+.cg{width:100%;max-width:1100px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;}
+.card{background:var(--glass);border:1px solid var(--border);border-radius:12px;padding:36px 32px;backdrop-filter:blur(10px);position:relative;overflow:hidden;transition:all .3s;}
+.card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--blue-accent),var(--lime));opacity:0;transition:opacity .3s;}
+.card:hover{border-color:rgba(26,127,255,.4);transform:translateY(-4px);box-shadow:0 20px 60px rgba(13,91,219,.2);}
+.card:hover::before{opacity:1;}
+.ci{width:52px;height:52px;background:rgba(13,91,219,.2);border:1px solid rgba(13,91,219,.4);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.4rem;margin-bottom:20px;}
+.ct{font-size:1.15rem;font-weight:700;margin-bottom:10px;}
+.cd{font-size:.9rem;font-weight:300;color:var(--white-dim);line-height:1.7;}
+
+/* ── SERVICES GRID ── */
+.sg{width:100%;max-width:1100px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px;}
+.sc{background:var(--glass);border:1px solid var(--border);border-radius:14px;padding:26px 26px 22px;backdrop-filter:blur(10px);position:relative;overflow:hidden;transition:all .3s;display:flex;flex-direction:column;gap:8px;}
+.sc::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--blue-accent),var(--lime));opacity:0;transition:opacity .3s;}
+.sc:hover{border-color:rgba(26,127,255,.4);transform:translateY(-4px);box-shadow:0 16px 50px rgba(13,91,219,.2);}
+.sc:hover::after{opacity:1;}
+.sc.hl{border-color:rgba(168,255,0,.2);background:rgba(168,255,0,.04);}
+.sc.hl:hover{border-color:rgba(168,255,0,.45);box-shadow:0 16px 50px rgba(168,255,0,.1);}
+.sh{display:flex;align-items:center;justify-content:space-between;margin-bottom:2px;}
+.stg{font-family:'JetBrains Mono',monospace;font-size:.64rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--blue-glow);background:rgba(59,158,255,.1);border:1px solid rgba(59,158,255,.2);border-radius:100px;padding:3px 10px;}
+.stg.lg{color:var(--lime);background:rgba(168,255,0,.08);border-color:rgba(168,255,0,.25);}
+.sico{font-size:1.4rem;}
+.sp{font-family:'JetBrains Mono',monospace;font-size:1.25rem;font-weight:700;color:var(--blue-bright);line-height:1;}
+.sp.lg{color:var(--lime);}
+.sti{font-size:.95rem;font-weight:700;color:var(--white);line-height:1.3;}
+.sde{font-size:.82rem;font-weight:300;color:var(--white-dim);line-height:1.72;flex:1;}
+.stags{display:flex;flex-wrap:wrap;gap:5px;margin-top:4px;}
+.stags span{font-family:'JetBrains Mono',monospace;font-size:.6rem;letter-spacing:.08em;color:rgba(139,168,200,.8);background:rgba(10,34,64,.8);border:1px solid rgba(26,127,255,.12);border-radius:4px;padding:2px 8px;}
+
+/* ── NOC BANNER ── */
+.nb{width:100%;max-width:1100px;margin:0 auto;background:linear-gradient(135deg,rgba(13,91,219,.25) 0%,rgba(168,255,0,.06) 100%);border:1px solid rgba(168,255,0,.25);border-radius:16px;padding:44px 52px;display:flex;align-items:center;justify-content:space-between;gap:32px;flex-wrap:wrap;position:relative;overflow:hidden;}
+.nb::after{content:'NOC';position:absolute;right:40px;top:50%;transform:translateY(-50%);font-family:'JetBrains Mono',monospace;font-size:8rem;font-weight:900;color:rgba(168,255,0,.05);pointer-events:none;}
+.nb h3{font-size:1.6rem;font-weight:900;margin-bottom:10px;}
+.nb h3 span{color:var(--lime);}
+.nb p{color:var(--white-dim);font-size:.95rem;line-height:1.7;max-width:500px;}
+.noc-st{display:inline-flex;align-items:center;gap:8px;background:rgba(168,255,0,.08);border:1px solid rgba(168,255,0,.3);border-radius:100px;padding:7px 18px;font-family:'JetBrains Mono',monospace;font-size:.72rem;letter-spacing:.12em;color:var(--lime);margin-bottom:28px;}
+.ubar{display:flex;gap:3px;align-items:center;margin:14px 0 6px;}
+.ub{width:10px;height:24px;border-radius:3px;background:var(--lime);}
+.ub.p{background:var(--blue-accent);height:18px;}
+.ul{font-family:'JetBrains Mono',monospace;font-size:.7rem;color:var(--white-dim);margin-left:8px;}
+
+/* ── STEPS ── */
+.srow{width:100%;max-width:1100px;margin:0 auto;display:flex;gap:0;position:relative;}
+.srow::before{content:'';position:absolute;top:28px;left:28px;right:28px;height:1px;background:linear-gradient(90deg,var(--blue-accent),var(--lime),var(--blue-accent));z-index:0;}
+.sitem{flex:1;text-align:center;position:relative;z-index:1;padding:0 16px;}
+.snum{width:56px;height:56px;background:var(--blue-mid);border:2px solid var(--blue-accent);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'JetBrains Mono',monospace;font-size:1rem;font-weight:700;color:var(--blue-bright);margin:0 auto 16px;transition:all .3s;}
+.sitem:hover .snum{background:var(--blue-accent);border-color:var(--lime);color:var(--lime);transform:scale(1.1);}
+.stitl{font-size:.9rem;font-weight:700;margin-bottom:8px;letter-spacing:.04em;}
+.sdsc{font-size:.78rem;color:var(--white-dim);line-height:1.6;}
+
+/* ── ABOUT ── */
+.agrid{width:100%;max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;}
+.avis{position:relative;height:380px;}
+.hgrid{position:absolute;inset:0;display:flex;flex-wrap:wrap;gap:7px;align-content:center;justify-content:center;}
+.hcell{width:58px;height:58px;background:rgba(13,91,219,.15);border:1px solid rgba(13,91,219,.2);clip-path:polygon(50% 0%,100% 25%,100% 75%,50% 100%,0% 75%,0% 25%);display:flex;align-items:center;justify-content:center;font-size:1.1rem;animation:hpulse var(--d,4s) ease-in-out infinite var(--del,0s) alternate;}
+.hcell.ha{background:rgba(13,91,219,.5);border-color:var(--blue-bright);box-shadow:0 0 18px rgba(13,91,219,.4);}
+.hcell.hb{background:rgba(168,255,0,.15);border-color:var(--lime);box-shadow:0 0 18px rgba(168,255,0,.3);}
+@keyframes hpulse{0%{opacity:.35}100%{opacity:1}}
+.atxt{display:flex;flex-direction:column;gap:20px;}
+.aval{display:flex;gap:16px;align-items:flex-start;}
+.vln{width:3px;min-height:50px;background:linear-gradient(180deg,var(--blue-accent),var(--lime));border-radius:3px;flex-shrink:0;margin-top:4px;}
+.vc h4{font-size:1rem;font-weight:700;margin-bottom:4px;}
+.vc p{font-size:.85rem;color:var(--white-dim);line-height:1.65;}
+.bdgs{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;}
+.bdg{padding:5px 13px;background:rgba(13,91,219,.15);border:1px solid rgba(13,91,219,.3);border-radius:100px;font-size:.78rem;font-weight:600;color:var(--blue-glow);letter-spacing:.06em;}
+
+/* ── CONTACT ── */
+.clayout{width:100%;max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1.2fr;gap:60px;align-items:start;}
+.cinfo{display:flex;flex-direction:column;gap:16px;}
+.cmethod{display:flex;gap:16px;align-items:flex-start;padding:20px;background:var(--glass);border:1px solid var(--border);border-radius:10px;transition:all .3s;}
+.cmethod:hover{border-color:var(--blue-accent);transform:translateX(4px);}
+.mico{width:44px;height:44px;flex-shrink:0;background:rgba(13,91,219,.2);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:1.2rem;}
+.mlbl{font-size:.7rem;font-weight:600;color:var(--white-dim);letter-spacing:.12em;text-transform:uppercase;margin-bottom:3px;}
+.mval{font-size:.95rem;font-weight:700;}
+.cform{background:var(--glass);border:1px solid var(--border);border-radius:16px;padding:40px 36px;backdrop-filter:blur(12px);display:flex;flex-direction:column;gap:18px;}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.fg{display:flex;flex-direction:column;gap:7px;}
+.fg label{font-size:.73rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--white-dim);}
+.fg input,.fg textarea,.fg select{background:rgba(10,34,64,.8);border:1px solid var(--border);border-radius:8px;padding:13px 15px;color:var(--white);font-family:'Exo 2',sans-serif;font-size:.93rem;outline:none;transition:border-color .25s;}
+.fg input:focus,.fg textarea:focus,.fg select:focus{border-color:var(--blue-bright);box-shadow:0 0 0 3px rgba(26,127,255,.1);}
+.fg select option{background:var(--blue-dark);}
+.fg textarea{resize:vertical;min-height:120px;}
+.fsub{padding:16px;background:linear-gradient(135deg,var(--blue-accent),var(--blue-bright));color:var(--white);font-family:'Exo 2',sans-serif;font-weight:700;font-size:1rem;letter-spacing:.1em;text-transform:uppercase;border:none;border-radius:8px;cursor:pointer;transition:all .3s;}
+.fsub:hover{transform:translateY(-2px);box-shadow:0 12px 40px rgba(13,91,219,.5);}
+
+/* ── TOOLS PAGE ── */
+.tools-header { width:100%; max-width:1100px; margin:0 auto; }
+.tools-tabs {
+  width:100%; max-width:1100px; margin:0 auto;
+  display:flex; flex-wrap:wrap; gap:12px;
 }
-
-.label{
-font-size:13px;
-font-weight:600;
-color:#334155;
-margin-bottom:6px;
+.tool-tab {
+  display:flex; align-items:center; gap:10px;
+  padding:14px 24px; background:var(--glass);
+  border:1px solid var(--border); border-radius:10px;
+  cursor:pointer; transition:all .3s; font-size:.85rem;
+  font-weight:600; letter-spacing:.06em; color:var(--white-dim);
 }
+.tool-tab:hover { border-color:var(--blue-bright); color:var(--white); background:rgba(26,127,255,.1); }
+.tool-tab.active-tool { border-color:var(--lime); color:var(--lime); background:rgba(168,255,0,.06); }
+.tool-tab .ticon { font-size:1.2rem; }
+.tool-panel { display:none; width:100%; max-width:1100px; margin:0 auto; }
+.tool-panel.show { display:block; }
 
-/* TOGGLE */
-
-.toggle{
-display:flex;
-gap:10px;
+/* ── HUAWEI SERIAL UTILITY ── */
+.hsu-wrap {
+  display:flex; justify-content:center; padding:10px 0 20px;
 }
-
-.toggle button{
-flex:1;
-padding:11px;
-border-radius:10px;
-border:2px solid var(--blue-main);
-background:transparent;
-color:var(--blue-main);
-font-weight:600;
-cursor:pointer;
-transition:0.25s;
+.hsu-card {
+  background:rgba(10,34,64,0.7);
+  border:1px solid var(--border);
+  backdrop-filter:blur(16px);
+  border-radius:20px;
+  padding:36px 40px;
+  width:100%; max-width:480px;
+  box-shadow:0 30px 80px rgba(0,0,0,0.4);
 }
-
-.toggle button.active{
-background:linear-gradient(135deg,var(--blue-main),var(--blue-light));
-color:white;
+.hsu-head {
+  display:flex; align-items:center; gap:14px; margin-bottom:28px;
 }
-
-/* INPUT */
-
-input{
-width:100%;
-padding:12px;
-border-radius:10px;
-border:1px solid #cbd5e1;
-font-size:14px;
-background:var(--gray-light);
+.hsu-logo-box {
+  width:52px; height:52px; border-radius:12px;
+  background:linear-gradient(135deg,var(--blue-accent),var(--blue-bright));
+  display:flex; align-items:center; justify-content:center;
+  font-size:1.4rem; flex-shrink:0;
+  box-shadow:0 6px 20px rgba(13,91,219,.4);
 }
-
-input:enabled{
-background:white;
+.hsu-head-text h2 {
+  font-size:1.2rem; font-weight:900; letter-spacing:.04em;
+  color:var(--white); margin-bottom:3px;
 }
-
-/* BUTTON */
-
-button.convert{
-width:100%;
-margin-top:20px;
-padding:13px;
-background:linear-gradient(135deg,var(--blue-main),var(--blue-light));
-color:white;
-border:none;
-border-radius:12px;
-font-size:15px;
-font-weight:600;
-cursor:pointer;
-transition:0.25s;
+.hsu-head-text span {
+  font-family:'JetBrains Mono',monospace; font-size:.68rem;
+  color:var(--lime); letter-spacing:.12em;
 }
-
-button.convert:hover{
-filter:brightness(1.1);
+.hsu-section { margin-bottom:22px; }
+.hsu-label {
+  font-family:'JetBrains Mono',monospace;
+  font-size:.68rem; font-weight:700; letter-spacing:.18em;
+  text-transform:uppercase; color:var(--white-dim); margin-bottom:10px;
+  display:flex; align-items:center; gap:6px;
 }
-
-/* RESULT */
-
-.result{
-margin-top:18px;
-padding:14px;
-background:#f8fafc;
-border-radius:10px;
-border:1px dashed #94a3b8;
-text-align:center;
-font-family:monospace;
-font-size:15px;
-color:var(--text-dark);
-word-break:break-all;
+.hsu-label::before { content:''; display:block; width:16px; height:1px; background:var(--lime); }
+.hsu-toggle { display:flex; gap:10px; }
+.hsu-toggle button {
+  flex:1; padding:13px; border-radius:10px;
+  border:2px solid rgba(26,127,255,.3);
+  background:transparent; color:var(--white-dim);
+  font-family:'Exo 2',sans-serif; font-weight:700;
+  font-size:.95rem; letter-spacing:.08em; cursor:pointer;
+  transition:all .25s;
 }
-
-/* FOOTER */
-
-.footer{
-margin-top:18px;
-text-align:center;
-font-size:11px;
-color:#64748b;
+.hsu-toggle button:hover { border-color:var(--blue-bright); color:var(--white); }
+.hsu-toggle button.hact {
+  background:linear-gradient(135deg,var(--blue-accent),var(--blue-bright));
+  border-color:var(--blue-bright); color:var(--white);
+  box-shadow:0 4px 20px rgba(13,91,219,.4);
 }
-
-/* MOBILE MODE */
-
-@media (max-width:700px){
-
-body{
-align-items:flex-start;
-padding:0;
+.hsu-input {
+  width:100%; padding:14px 16px;
+  background:rgba(2,11,24,0.8);
+  border:1px solid var(--border);
+  border-radius:10px; color:var(--white);
+  font-family:'JetBrains Mono',monospace; font-size:1rem;
+  letter-spacing:.06em; outline:none; transition:all .25s;
 }
-
-.card{
-width:100%;
-max-width:100%;
-min-height:100vh;
-border-radius:0;
-padding:28px;
-box-shadow:none;
+.hsu-input::placeholder { color:rgba(139,168,200,.4); font-size:.85rem; letter-spacing:.04em; }
+.hsu-input:focus { border-color:var(--blue-bright); box-shadow:0 0 0 3px rgba(26,127,255,.12); }
+.hsu-input:disabled { opacity:.35; cursor:not-allowed; }
+.hsu-convert {
+  width:100%; padding:15px;
+  background:linear-gradient(135deg,var(--blue-accent),var(--blue-bright));
+  color:var(--white); font-family:'Exo 2',sans-serif;
+  font-weight:700; font-size:1rem; letter-spacing:.1em;
+  text-transform:uppercase; border:none; border-radius:12px;
+  cursor:pointer; margin-top:6px; margin-bottom:22px;
+  transition:all .3s; position:relative; overflow:hidden;
 }
-
-.header-text h1{
-font-size:20px;
+.hsu-convert::after { content:''; position:absolute; inset:0; background:linear-gradient(135deg,transparent,rgba(168,255,0,.1)); opacity:0; transition:opacity .3s; }
+.hsu-convert:hover { transform:translateY(-2px); box-shadow:0 10px 36px rgba(13,91,219,.5); }
+.hsu-convert:hover::after { opacity:1; }
+.hsu-result-box {
+  padding:18px 20px; border-radius:12px;
+  background:rgba(2,11,24,.6);
+  border:1px dashed rgba(26,127,255,.3);
+  text-align:center;
 }
-
-.toggle button{
-font-size:16px;
-padding:14px;
+.hsu-result-label {
+  font-family:'JetBrains Mono',monospace;
+  font-size:.65rem; letter-spacing:.18em; text-transform:uppercase;
+  color:var(--white-dim); margin-bottom:10px;
 }
-
-input{
-font-size:18px;
-padding:14px;
+.hsu-result-value {
+  font-family:'JetBrains Mono',monospace;
+  font-size:1.4rem; font-weight:700;
+  color:var(--lime); word-break:break-all; letter-spacing:.06em;
+  min-height:2rem; display:flex; align-items:center; justify-content:center;
 }
+.hsu-result-value.empty { color:rgba(139,168,200,.3); font-size:1rem; }
+.hsu-footer { text-align:center; margin-top:20px; font-family:'JetBrains Mono',monospace; font-size:.65rem; color:rgba(139,168,200,.4); letter-spacing:.1em; }
 
-button.convert{
-font-size:18px;
-padding:16px;
+/* TOOLS EMPTY STATE */
+.tools-empty {
+  text-align:center; padding:80px 20px;
+  color:var(--white-dim); font-size:.95rem; line-height:1.7;
 }
+.tools-empty .big { font-size:3rem; margin-bottom:16px; }
 
-.result{
-font-size:18px;
-padding:18px;
+/* ── FOOTER ── */
+footer{position:relative;z-index:1;background:var(--blue-dark);border-top:1px solid var(--border);padding:44px 5% 28px;text-align:center;}
+.flogo{font-size:1.4rem;font-weight:900;letter-spacing:.1em;text-transform:uppercase;margin-bottom:10px;}
+.flogo span{color:var(--lime);}
+.ftag{font-size:.78rem;color:var(--white-dim);letter-spacing:.12em;margin-bottom:28px;}
+.flinks{display:flex;flex-wrap:wrap;gap:20px;justify-content:center;margin-bottom:28px;}
+.flinks a{color:var(--white-dim);text-decoration:none;font-size:.78rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;transition:color .2s;cursor:pointer;}
+.flinks a:hover{color:var(--lime);}
+.fcopy{font-size:.73rem;color:rgba(139,168,200,.4);font-family:'JetBrains Mono',monospace;}
+
+/* ── RESPONSIVE ── */
+@media(max-width:900px){
+  .nav-links{display:none;}
+  .hamburger{display:flex;}
+  .agrid{grid-template-columns:1fr;}
+  .avis{display:none;}
+  .clayout{grid-template-columns:1fr;}
+  .nb{padding:32px 24px;}
+  .nb::after{display:none;}
+  .srow{flex-direction:column;gap:24px;}
+  .srow::before{display:none;}
+  .frow{grid-template-columns:1fr;}
+  .hsu-card{padding:28px 20px;}
 }
-
-.footer{
-font-size:12px;
+@media(max-width:480px){
+  .stats-bar{flex-direction:column;}
+  .si{border-right:none;border-bottom:1px solid var(--border);}
+  .si:last-child{border-bottom:none;}
+  .cform{padding:24px 18px;}
+  .sg{grid-template-columns:1fr;}
+  .hsu-card{padding:24px 16px;}
 }
-
-}
-
 </style>
 </head>
-
 <body>
 
-<div class="card">
+<!-- ── NAV ── -->
+<nav>
+  <div class="nav-logo" onclick="goTo('hero')">
+    <div class="logo-mark"></div>
+    <span class="logo-text">Rio <span>Networks</span></span>
+  </div>
+  <ul class="nav-links">
+    <li><a id="nl-hero"     onclick="goTo('hero')">Início</a></li>
+    <li><a id="nl-servicos" onclick="goTo('servicos')">Serviços</a></li>
+    <li class="has-drop">
+      <a id="nl-ferramentas" onclick="goTo('ferramentas')">Ferramentas <span class="drop-arrow">▼</span></a>
+      <div class="dropdown">
+        <a onclick="goTo('ferramentas');openTool('hsu')"><span class="dico">📡</span> Huawei Serial Utility</a>
+      </div>
+    </li>
+    <li><a id="nl-sobre"    onclick="goTo('sobre')">Sobre Nós</a></li>
+    <li><a id="nl-contato"  onclick="goTo('contato')" class="nav-cta">Contato</a></li>
+  </ul>
+  <button class="hamburger" id="hbtn" onclick="toggleMenu()"><span></span><span></span><span></span></button>
+</nav>
 
-<div class="header">
-<img class="logo"
-src="https://lh3.googleusercontent.com/p/AF1QipPvq__EYy8oAc68n8J5dsiIUg5AuQx7YgjZh9xl=w243-h244-n-k-no-nu">
-
-<div class="header-text">
-<h1>Huawei Serial Utility</h1>
-<span>By Rio Networks v1.0</span>
-</div>
-</div>
-
-<div class="section">
-<div class="label">Tipo de Equipamento</div>
-
-<div class="toggle">
-<button id="onu" onclick="selectType('ONU')">ONU</button>
-<button id="ont" onclick="selectType('ONT')">ONT</button>
-</div>
-
-</div>
-
-<div class="section">
-
-<div class="label">Serial Numérico GPON</div>
-
-<input
-type="text"
-id="serial"
-placeholder="Ex: 4857544397FC3DA0"
-maxlength="16"
-disabled>
-
+<!-- MOBILE MENU -->
+<div class="mmenu" id="mmenu">
+  <a onclick="goTo('hero');closeMenu()">🏠 Início</a>
+  <a onclick="goTo('servicos');closeMenu()">⚙️ Serviços</a>
+  <div class="msep"></div>
+  <a onclick="goTo('ferramentas');closeMenu()">🛠️ Ferramentas</a>
+  <a class="msub" onclick="goTo('ferramentas');openTool('hsu');closeMenu()">📡 Huawei Serial Utility</a>
+  <div class="msep"></div>
+  <a onclick="goTo('sobre');closeMenu()">👥 Sobre Nós</a>
+  <a onclick="goTo('contato');closeMenu()">✉️ Contato</a>
 </div>
 
-<button class="convert" onclick="converter()">Converter</button>
+<!-- ══════════════════════════════════
+     HERO
+══════════════════════════════════ -->
+<div class="page" id="page-hero">
+  <div class="hero-bg"></div>
+  <div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div>
+  <div class="hero-badge"><span class="dot"></span> NOC 24/7 · Suporte Especializado · Consultoria Técnica</div>
+  <h1 class="hero-title">Infraestrutura de Rede<br>no <span class="ac">Próximo Nível</span><br>para <span class="lm">Provedores</span> e Empresas</h1>
+  <p class="hero-sub">A Rio Networks oferece suporte técnico especializado, NOC 24 horas e consultoria estratégica para provedores de internet e empresas que exigem excelência em conectividade e segurança de rede.</p>
+  <div class="hero-actions">
+    <button class="btn-p" onclick="goTo('servicos')">Ver Serviços →</button>
+    <button class="btn-o" onclick="goTo('contato')">Fale Conosco</button>
+  </div>
+  <div class="stats-bar">
+    <div class="si"><div class="sn">24/7</div><div class="sl">NOC Ativo</div></div>
+    <div class="si"><div class="sn">99.9%</div><div class="sl">Uptime Garantido</div></div>
+    <div class="si"><div class="sn">+200</div><div class="sl">Clientes Atendidos</div></div>
+    <div class="si"><div class="sn">&lt;15min</div><div class="sl">Tempo de Resposta</div></div>
+  </div>
+</div>
 
-<div class="section">
+<!-- ══════════════════════════════════
+     SERVIÇOS
+══════════════════════════════════ -->
+<div class="page" id="page-servicos">
 
-<div class="label">Serial Convertido – Padrão Huawei</div>
+  <div class="ph">
+    <div class="stag">Serviços para Provedores de Internet</div>
+    <h2 class="stitle">Profissionalize sua rede.<br><span class="lm">Escale sem limites.</span></h2>
+    <p class="sdesc">Soluções completas para ISPs de todos os tamanhos: desde provedores regionais em crescimento até grandes operadoras que precisam elevar o padrão da sua infraestrutura.</p>
+  </div>
 
-<div class="result" id="resultado">—</div>
+  <!-- Cards gerais -->
+  <div class="cg">
+    <div class="card"><div class="ci">🖥️</div><div class="ct">NOC 24/7 Dedicado</div><div class="cd">Centro de operações de rede disponível ininterruptamente. Monitoramento proativo, detecção de incidentes e resposta imediata para manter sua rede sempre operante.</div></div>
+    <div class="card"><div class="ci">📡</div><div class="ct">Gestão de Roteamento</div><div class="cd">Otimização de BGP, peering estratégico, gerenciamento de ASN e ajuste fino de políticas de roteamento para máxima performance e resiliência.</div></div>
+    <div class="card"><div class="ci">🔒</div><div class="ct">Segurança e Anti-DDoS</div><div class="cd">Implementação de firewalls, mitigação de ataques DDoS, políticas de ACL e proteção de infraestrutura crítica para garantir a integridade dos seus serviços.</div></div>
+    <div class="card"><div class="ci">📊</div><div class="ct">Monitoramento & Observabilidade</div><div class="cd">Deploy de stacks de monitoramento com Zabbix, Grafana, SNMP e alertas inteligentes. Visibilidade total sobre sua infraestrutura em tempo real.</div></div>
+    <div class="card"><div class="ci">🏗️</div><div class="ct">Consultoria de Projeto</div><div class="cd">Planejamento e design de redes de acesso, backbone e distribuição. Da topologia ao cabeamento com os melhores padrões do mercado.</div></div>
+    <div class="card"><div class="ci">⚡</div><div class="ct">Suporte Técnico Avançado</div><div class="cd">Equipe especializada em Mikrotik, Cisco, Huawei, Juniper e mais. Resolução de problemas complexos com SLA garantido e registro completo de chamados.</div></div>
+    <div class="card"><div class="ci">🧑‍💻</div><div class="ct">Suporte ao Usuário Final</div><div class="cd">Helpdesk especializado para resolução de chamados técnicos dos seus assinantes. Atendimento remoto e por ticket com SLA garantido.</div></div>
+    <div class="card"><div class="ci">🌐</div><div class="ct">Infraestrutura LAN/WAN</div><div class="cd">Projeto e gestão de redes corporativas e de acesso. Switches, roteadores, Wi-Fi e VLANs configurados com padrões profissionais.</div></div>
+    <div class="card"><div class="ci">☁️</div><div class="ct">Cloud & Virtualização</div><div class="cd">Migração e gestão de ambientes em nuvem (AWS, Azure, GCP), virtualização com VMware/Proxmox e backup em nuvem para continuidade.</div></div>
+  </div>
+
+  <!-- Serviços técnicos especializados -->
+  <div class="ph">
+    <div class="stag">Protocolos & Configurações Especializadas</div>
+    <h3 class="stitle" style="font-size:clamp(1.6rem,3vw,2.4rem)">Cada camada da sua <span class="lm">infraestrutura</span></h3>
+    <p class="sdesc">Do protocolo de roteamento ao servidor de backup: dominamos as tecnologias que fazem um provedor profissional operar com excelência.</p>
+  </div>
+
+  <div class="sg">
+    <div class="sc"><div class="sh"><div class="stg">Roteamento</div><div class="sico">🌐</div></div><div class="sp">BGP</div><div class="sti">Border Gateway Protocol</div><div class="sde">Configuração correta dos anúncios dos seus prefixos IPv4 e IPv6 para seus upstreams e aplicação de políticas de roteamento adequadas nas rotas recebidas, determinando a qualidade do seu provedor.</div><div class="stags"><span>IPv4</span><span>IPv6</span><span>ASN</span><span>Peering</span></div></div>
+
+    <div class="sc"><div class="sh"><div class="stg">Autenticação</div><div class="sico">🔑</div></div><div class="sp">BNG · BRAS</div><div class="sti">BNG | BRAS | PPPoE Server</div><div class="sde">Autenticação de seus assinantes de forma mais simples possível e com as redundâncias necessárias, priorizando estabilidade, escalabilidade e integração com sistemas existentes.</div><div class="stags"><span>PPPoE</span><span>RADIUS</span><span>HA</span><span>Escalável</span></div></div>
+
+    <div class="sc"><div class="sh"><div class="stg">Endereçamento</div><div class="sico">🗂️</div></div><div class="sp">CGNAT</div><div class="sti">Carrier-Grade NAT</div><div class="sde">Configuração de servidor CGNAT para melhor aproveitamento dos endereços IPv4, garantindo continuidade do crescimento da base de clientes sem comprometer a qualidade dos serviços.</div><div class="stags"><span>IPv4</span><span>NAT444</span><span>PCP</span><span>DS-Lite</span></div></div>
+
+    <div class="sc"><div class="sh"><div class="stg">Resolução</div><div class="sico">🔍</div></div><div class="sp">DNS</div><div class="sti">Domain Name System</div><div class="sde">Servidor DNS recursivo local para resolução mais rápida de endereços, causando percepção de aumento de velocidade para seus assinantes.</div><div class="stags"><span>Recursivo</span><span>Cache</span><span>DNSSEC</span><span>Latência</span></div></div>
+
+    <div class="sc"><div class="sh"><div class="stg">Roteamento Dinâmico</div><div class="sico">🔄</div></div><div class="sp">OSPF</div><div class="sti">Open Shortest Path First</div><div class="sde">Protocolo de roteamento dinâmico que oferece redundância e balanceamento em rotas de backbone, aumentando a capacidade e resiliência da sua rede.</div><div class="stags"><span>IGP</span><span>Backbone</span><span>Redundância</span><span>ECMP</span></div></div>
+
+    <div class="sc"><div class="sh"><div class="stg">Transporte</div><div class="sico">🚇</div></div><div class="sp">MPLS</div><div class="sti">Multiprotocol Label Switching</div><div class="sde">Configuração de túneis (VPN) através do mecanismo MPLS para entrega transparente de dados, ideal para transportes LAN2LAN entre sites e clientes corporativos.</div><div class="stags"><span>L2VPN</span><span>L3VPN</span><span>LAN2LAN</span><span>VPLS</span></div></div>
+
+    <div class="sc"><div class="sh"><div class="stg">Acesso FTTH</div><div class="sico">💡</div></div><div class="sp">OLT</div><div class="sti">Optical Line Terminal</div><div class="sde">Configuração correta de OLT para tecnologia FTTH, garantindo melhor desempenho, provisionamento eficiente de ONUs e proteção da sua rede de acesso óptico.</div><div class="stags"><span>GPON</span><span>XGS-PON</span><span>ONU</span><span>FTTH</span></div></div>
+
+    <div class="sc"><div class="sh"><div class="stg">Wireless</div><div class="sico">📶</div></div><div class="sp">AP · Hotspot</div><div class="sti">Access Point | Hotspot</div><div class="sde">Redes MESH ideais para projetos específicos como hotéis, restaurantes ou eventos, com configuração otimizada para cada ambiente e gerência centralizada.</div><div class="stags"><span>MESH</span><span>Wi-Fi 6</span><span>Captive Portal</span><span>VLAN</span></div></div>
+
+    <div class="sc"><div class="sh"><div class="stg">Roteamento</div><div class="sico">📋</div></div><div class="sp">IRR</div><div class="sti">Internet Routing Registry</div><div class="sde">Facilita o anúncio de novos prefixos para seus upstreams, permitindo atualizações automáticas quando necessário anunciar novos prefixos ao ecossistema da internet.</div><div class="stags"><span>RADB</span><span>Route Objects</span><span>AS-SET</span><span>Filtros</span></div></div>
+
+    <div class="sc hl"><div class="sh"><div class="stg lg">Segurança</div><div class="sico">🛡️</div></div><div class="sp lg">RPKI</div><div class="sti">Resource Public Key Infrastructure</div><div class="sde">Validação de Autorização de Origem de Rota (ROA) protegida através de chaves criptográficas para detentores de ASN, protegendo contra sequestro de prefixos.</div><div class="stags"><span>ROA</span><span>BGPsec</span><span>ASN</span><span>Criptografia</span></div></div>
+
+    <div class="sc"><div class="sh"><div class="stg">Monitoramento</div><div class="sico">📊</div></div><div class="sp">Zabbix · Grafana</div><div class="sti">Monitoramento & Dashboards</div><div class="sde">Instalação e configuração de servidores de monitoramento por SNMP para acompanhamento completo dos seus equipamentos, com dashboards visuais e alertas inteligentes.</div><div class="stags"><span>SNMP</span><span>Alertas</span><span>Dashboards</span><span>Relatórios</span></div></div>
+
+    <div class="sc"><div class="sh"><div class="stg">Continuidade</div><div class="sico">💾</div></div><div class="sp">Backup</div><div class="sti">Servidor de Backup</div><div class="sde">Implementação de servidores de backup locais em Linux com integração cloud, mantendo redundância completa e políticas de retenção para seus dados críticos.</div><div class="stags"><span>Linux</span><span>Cloud</span><span>Redundância</span><span>Retenção</span></div></div>
+  </div>
+
+  <!-- NOC Banner -->
+  <div class="nb">
+    <div>
+      <div class="noc-st"><span class="dot"></span> Centro de Operações Online</div>
+      <h3>NOC <span>24/7</span> — Sua rede nunca dorme.</h3>
+      <p>Nossa central de operações monitora sua infraestrutura continuamente, identificando e resolvendo incidentes antes que afetem seus clientes.</p>
+      <div class="ubar">
+        <div class="ub"></div><div class="ub"></div><div class="ub"></div><div class="ub"></div><div class="ub"></div><div class="ub"></div><div class="ub"></div><div class="ub"></div><div class="ub"></div><div class="ub"></div><div class="ub"></div><div class="ub p"></div><div class="ub"></div><div class="ub"></div><div class="ub"></div><div class="ub"></div><div class="ub"></div><div class="ub"></div><div class="ub"></div><div class="ub"></div><div class="ub"></div><div class="ub"></div><div class="ub"></div><div class="ub"></div><div class="ub"></div><div class="ub"></div><div class="ub"></div><div class="ub"></div><div class="ub"></div><div class="ub"></div>
+        <span class="ul">99.96% uptime — 30 dias</span>
+      </div>
+    </div>
+    <button class="btn-o" onclick="goTo('contato')">Contratar NOC →</button>
+  </div>
+
+  <!-- Processo -->
+  <div class="ph">
+    <div class="stag">Como trabalhamos</div>
+    <h3 class="stitle" style="font-size:clamp(1.5rem,3vw,2.2rem)">Do diagnóstico à <span class="ac">operação estável</span></h3>
+  </div>
+  <div class="srow">
+    <div class="sitem"><div class="snum">01</div><div class="stitl">Diagnóstico</div><div class="sdsc">Análise completa da infraestrutura, identificando gargalos e riscos</div></div>
+    <div class="sitem"><div class="snum">02</div><div class="stitl">Planejamento</div><div class="sdsc">Proposta técnica com roadmap de melhorias e SLAs definidos</div></div>
+    <div class="sitem"><div class="snum">03</div><div class="stitl">Implementação</div><div class="sdsc">Execução com janelas de manutenção e rollback garantido</div></div>
+    <div class="sitem"><div class="snum">04</div><div class="stitl">Monitoramento</div><div class="sdsc">Operação contínua, relatórios e otimizações periódicas</div></div>
+  </div>
 
 </div>
 
-<div class="footer">
-© 2026 Rio Networks • Huawei GPON Tools
-</div>
+<!-- ══════════════════════════════════
+     FERRAMENTAS
+══════════════════════════════════ -->
+<div class="page" id="page-ferramentas">
+
+  <div class="ph">
+    <div class="stag">Ferramentas Técnicas</div>
+    <h2 class="stitle">Utilidades para<br><span class="lm">sua operação</span></h2>
+    <p class="sdesc">Ferramentas desenvolvidas pela Rio Networks para facilitar o dia a dia técnico de provedores e equipes de redes.</p>
+  </div>
+
+  <!-- TABS -->
+  <div class="tools-tabs">
+    <div class="tool-tab active-tool" id="tab-hsu" onclick="openTool('hsu')">
+      <span class="ticon">📡</span>
+      <span>Huawei Serial Utility</span>
+    </div>
+    <!-- Futuras ferramentas podem ser adicionadas aqui -->
+  </div>
+
+  <!-- PAINEL: Huawei Serial Utility -->
+  <div class="tool-panel show" id="panel-hsu">
+    <div class="hsu-wrap">
+      <div class="hsu-card">
+
+        <div class="hsu-head">
+          <div class="hsu-logo-box">📡</div>
+          <div class="hsu-head-text">
+            <h2>Huawei Serial Utility</h2>
+            <span>BY RIO NETWORKS v1.5</span>
+          </div>
+        </div>
+
+        <div class="hsu-section">
+          <div class="hsu-label">Tipo de Equipamento</div>
+          <div class="hsu-toggle">
+            <button id="hsu-onu" onclick="hsuSelectType('ONU')">ONU</button>
+            <button id="hsu-ont" onclick="hsuSelectType('ONT')">ONT</button>
+          </div>
+        </div>
+
+        <div class="hsu-section">
+          <div class="hsu-label">Serial Numérico GPON</div>
+          <input
+            type="text"
+            id="hsu-serial"
+            class="hsu-input"
+            placeholder="Ex: 4857544397FC3DA0"
+            maxlength="16"
+            disabled
+            oninput="this.value=this.value.toUpperCase()"
+          >
+        </div>
+
+        <button class="hsu-convert" onclick="hsuConverter()">Converter Serial →</button>
+
+        <div class="hsu-section">
+          <div class="hsu-label">Serial Convertido — Padrão Huawei</div>
+          <div class="hsu-result-box">
+            <div class="hsu-result-label">Resultado</div>
+            <div class="hsu-result-value empty" id="hsu-resultado">—</div>
+          </div>
+        </div>
+
+        <div class="hsu-footer">© 2026 Rio Networks • Huawei GPON Tools</div>
+
+      </div>
+    </div>
+  </div>
 
 </div>
+
+<!-- ══════════════════════════════════
+     SOBRE NÓS
+══════════════════════════════════ -->
+<div class="page" id="page-sobre">
+  <div class="ph">
+    <div class="stag">Sobre Nós</div>
+    <h2 class="stitle">Quem está por trás<br>da <span class="lm">Rio Networks</span></h2>
+    <p class="sdesc">Empresa brasileira especializada em redes e infraestrutura de TI, fundada por profissionais com mais de uma década de experiência no mercado de telecomunicações e provedores de internet.</p>
+  </div>
+  <div class="agrid">
+    <div class="avis"><div class="hgrid" id="hexGrid"></div></div>
+    <div class="atxt">
+      <div class="aval"><div class="vln"></div><div class="vc"><h4>Nossa Missão</h4><p>Elevar o padrão técnico e operacional de provedores e empresas brasileiras, oferecendo soluções que antes eram acessíveis apenas a grandes corporações.</p></div></div>
+      <div class="aval"><div class="vln"></div><div class="vc"><h4>Nossa Visão</h4><p>Ser referência nacional em suporte especializado para ISPs e empresas, reconhecida pela excelência técnica, agilidade e comprometimento com resultados reais.</p></div></div>
+      <div class="aval"><div class="vln"></div><div class="vc"><h4>Nossos Valores</h4><p>Transparência, excelência técnica, proatividade e parceria de longo prazo. Não somos apenas um fornecedor — somos parte do time do cliente.</p></div></div>
+      <div class="aval"><div class="vln"></div><div class="vc"><h4>Tecnologias & Certificações</h4>
+        <div class="bdgs"><span class="bdg">Cisco</span><span class="bdg">Mikrotik</span><span class="bdg">Juniper</span><span class="bdg">Huawei</span><span class="bdg">Zabbix</span><span class="bdg">Grafana</span><span class="bdg">VMware</span><span class="bdg">Linux</span><span class="bdg">BGP/OSPF</span><span class="bdg">AWS</span></div>
+      </div></div>
+    </div>
+  </div>
+  <div class="stats-bar" style="max-width:860px;width:100%">
+    <div class="si"><div class="sn">+10</div><div class="sl">Anos de Experiência</div></div>
+    <div class="si"><div class="sn">+200</div><div class="sl">Clientes Ativos</div></div>
+    <div class="si"><div class="sn">15+</div><div class="sl">Estados Atendidos</div></div>
+    <div class="si"><div class="sn">100%</div><div class="sl">Foco em Resultado</div></div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════
+     CONTATO
+══════════════════════════════════ -->
+<div class="page" id="page-contato">
+  <div class="ph">
+    <div class="stag">Contato</div>
+    <h2 class="stitle">Vamos conversar sobre<br>seu <span class="ac">projeto</span>?</h2>
+    <p class="sdesc">Nossa equipe técnica está pronta para entender suas necessidades. Resposta garantida em até 15 minutos em horário comercial.</p>
+  </div>
+  <div class="clayout">
+    <div class="cinfo">
+      <div class="cmethod"><div class="mico">📱</div><div><div class="mlbl">WhatsApp / Telefone</div><div class="mval">(91) 99339-8600</div></div></div>
+      <div class="cmethod"><div class="mico">✉️</div><div><div class="mlbl">E-mail</div><div class="mval">contato@rionetworks.com.br</div></div></div>
+      <div class="cmethod"><div class="mico">📍</div><div><div class="mlbl">Localização</div><div class="mval">Brasil — Atendimento Nacional</div></div></div>
+      <div class="cmethod"><div class="mico">🕐</div><div><div class="mlbl">Horário Comercial</div><div class="mval">Seg–Sex 08h–18h · NOC 24/7</div></div></div>
+      <div class="nb" style="padding:24px 28px">
+        <div>
+          <div class="noc-st" style="margin-bottom:12px;font-size:.68rem"><span class="dot"></span> Suporte de Emergência</div>
+          <div class="ct">NOC disponível agora</div>
+          <div class="cd" style="margin-top:6px">Para emergências de rede fora do horário comercial, nosso NOC atende 24 horas por dia, 7 dias por semana.</div>
+        </div>
+      </div>
+    </div>
+    <div class="cform">
+      <h3 style="font-size:1.3rem;font-weight:800;margin-bottom:4px">Envie uma mensagem</h3>
+      <p style="font-size:.85rem;color:var(--white-dim)">Preencha o formulário e retornaremos em breve.</p>
+      <div class="frow">
+        <div class="fg"><label>Nome *</label><input type="text" placeholder="Seu nome completo"></div>
+        <div class="fg"><label>Empresa</label><input type="text" placeholder="Nome da empresa"></div>
+      </div>
+      <div class="frow">
+        <div class="fg"><label>E-mail *</label><input type="email" placeholder="comercial@rionetworks.com.br"></div>
+        <div class="fg"><label>WhatsApp</label><input type="tel" placeholder="(91) 99339-8600"></div>
+      </div>
+      <div class="fg">
+        <label>Tipo de Serviço</label>
+        <select>
+          <option value="">Selecione uma opção</option>
+          <option>NOC para Provedores</option>
+          <option>Consultoria de Rede</option>
+          <option>Suporte Técnico para Empresas</option>
+          <option>Gestão de Infraestrutura de TI</option>
+          <option>Segurança de Rede</option>
+          <option>Outro</option>
+        </select>
+      </div>
+      <div class="fg"><label>Mensagem *</label><textarea placeholder="Descreva sua necessidade ou projeto..."></textarea></div>
+      <button class="fsub" id="formBtn" onclick="submitForm()">Enviar Mensagem →</button>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="flogo">Rio <span>Networks</span></div>
+  <div class="ftag">Suporte · Consultoria · NOC 24/7</div>
+  <div class="flinks">
+    <a onclick="goTo('hero')">Início</a>
+    <a onclick="goTo('servicos')">Serviços</a>
+    <a onclick="goTo('ferramentas')">Ferramentas</a>
+    <a onclick="goTo('sobre')">Sobre Nós</a>
+    <a onclick="goTo('contato')">Contato</a>
+  </div>
+  <div class="fcopy">© 2026 Rio Networks — Todos os direitos reservados</div>
+</footer>
 
 <script>
+/* ── NAVIGATION ── */
+var PAGES = ['hero','servicos','ferramentas','sobre','contato'];
+var NAV_IDS = ['nl-hero','nl-servicos','nl-ferramentas','nl-sobre','nl-contato'];
 
-let tipoSelecionado="";
-
-function selectType(tipo){
-
-tipoSelecionado=tipo;
-
-document.getElementById("onu").classList.remove("active");
-document.getElementById("ont").classList.remove("active");
-
-document.getElementById(tipo.toLowerCase()).classList.add("active");
-
-const input=document.getElementById("serial");
-
-input.disabled=false;
-input.focus();
-
+function goTo(id) {
+  PAGES.forEach(function(p) {
+    document.getElementById('page-'+p).style.display = 'none';
+  });
+  NAV_IDS.forEach(function(n) {
+    var el = document.getElementById(n);
+    if (el) el.classList.remove('al');
+  });
+  document.getElementById('page-'+id).style.display = 'flex';
+  var nl = document.getElementById('nl-'+id);
+  if (nl) nl.classList.add('al');
+  window.scrollTo(0,0);
 }
 
-function converter(){
-
-const serial=document.getElementById("serial").value.trim().toUpperCase();
-const resultado=document.getElementById("resultado");
-
-if(!tipoSelecionado){
-
-resultado.innerText="Selecione ONU ou ONT";
-return;
-
+/* ── MOBILE MENU ── */
+function toggleMenu() {
+  document.getElementById('hbtn').classList.toggle('open');
+  document.getElementById('mmenu').classList.toggle('open');
+}
+function closeMenu() {
+  document.getElementById('hbtn').classList.remove('open');
+  document.getElementById('mmenu').classList.remove('open');
 }
 
-if(serial.length!==16 || !/^[0-9A-F]+$/.test(serial)){
-
-resultado.innerText="Serial inválido";
-return;
-
+/* ── TOOLS TABS ── */
+function openTool(id) {
+  document.querySelectorAll('.tool-tab').forEach(function(t){ t.classList.remove('active-tool'); });
+  document.querySelectorAll('.tool-panel').forEach(function(p){ p.style.display = 'none'; });
+  var tab = document.getElementById('tab-'+id);
+  var panel = document.getElementById('panel-'+id);
+  if (tab) tab.classList.add('active-tool');
+  if (panel) panel.style.display = 'block';
 }
 
-let ascii="";
+/* ── HUAWEI SERIAL UTILITY ── */
+var hsuTipo = '';
 
-for(let i=0;i<8;i+=2){
-
-ascii+=String.fromCharCode(parseInt(serial.substr(i,2),16));
-
+function hsuSelectType(tipo) {
+  hsuTipo = tipo;
+  document.getElementById('hsu-onu').classList.remove('hact');
+  document.getElementById('hsu-ont').classList.remove('hact');
+  document.getElementById('hsu-'+tipo.toLowerCase()).classList.add('hact');
+  var inp = document.getElementById('hsu-serial');
+  inp.disabled = false;
+  inp.focus();
 }
 
-resultado.innerText=ascii+serial.substr(8);
+function hsuConverter() {
+  var serial = document.getElementById('hsu-serial').value.trim().toUpperCase();
+  var resEl  = document.getElementById('hsu-resultado');
 
+  if (!hsuTipo) {
+    resEl.className = 'hsu-result-value empty';
+    resEl.innerText = 'Selecione ONU ou ONT';
+    return;
+  }
+  if (serial.length !== 16 || !/^[0-9A-F]+$/.test(serial)) {
+    resEl.className = 'hsu-result-value empty';
+    resEl.innerText = 'Serial inválido — use 16 caracteres hex';
+    return;
+  }
+  var ascii = '';
+  for (var i = 0; i < 8; i += 2) {
+    ascii += String.fromCharCode(parseInt(serial.substr(i, 2), 16));
+  }
+  var resultado = ascii + serial.substr(8);
+  resEl.className = 'hsu-result-value';
+  resEl.innerText = resultado;
 }
 
+/* ── FORM ── */
+function submitForm() {
+  var b = document.getElementById('formBtn');
+  b.textContent = '✓ Mensagem Enviada!';
+  b.style.background = 'linear-gradient(135deg,#1a7f00,#a8ff00)';
+  b.style.color = '#000';
+  setTimeout(function(){ b.textContent='Enviar Mensagem →'; b.style.background=''; b.style.color=''; }, 3500);
+}
+
+/* ── HEX GRID ── */
+function buildHex() {
+  var c = document.getElementById('hexGrid');
+  if (!c) return;
+  var em = ['🌐','📡','⚡','🔒','💡','🛡️','📊','🔧','☁️','🖥️','🔌','📶'];
+  for (var i = 0; i < 42; i++) {
+    var el = document.createElement('div');
+    el.className = 'hcell';
+    var r = Math.random();
+    if      (r > 0.85) { el.classList.add('hb'); el.textContent = em[i % em.length]; }
+    else if (r > 0.60) { el.classList.add('ha'); }
+    el.style.setProperty('--del', (Math.random()*4).toFixed(1)+'s');
+    el.style.setProperty('--d',   (3+Math.random()*4).toFixed(1)+'s');
+    c.appendChild(el);
+  }
+}
+
+/* ── INIT ── */
+(function() {
+  function init() {
+    PAGES.forEach(function(p) {
+      document.getElementById('page-'+p).style.display = 'none';
+    });
+    document.getElementById('page-hero').style.display = 'flex';
+    document.getElementById('nl-hero').classList.add('al');
+    buildHex();
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
 </script>
-
 </body>
 </html>
