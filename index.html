@@ -3,21 +3,22 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Rio Networks — Your Network, Our Mission.</title>
+<title>Rio Networks | Engenharia de Redes, Telecom e Infraestrutura de TI</title>
+<meta name="description" content="Engenharia de redes, suporte especializado para provedores de internet e empresas, roteamento, infraestrutura FTTH, segurança e observabilidade.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@300;400;600;700;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
 :root {
-  --blue-deep: #020B18;
-  --blue-dark: #040F20;
-  --blue-mid: #0A2240;
-  --blue-accent: #0D5BDB;
-  --blue-bright: #1A7FFF;
-  --blue-glow: #3B9EFF;
-  --lime: #A8FF00;
+  --blue-deep: #07111F;
+  --blue-dark: #0A1728;
+  --blue-mid: #102640;
+  --blue-accent: #1769D2;
+  --blue-bright: #39A6FF;
+  --blue-glow: #72C4FF;
+  --lime: #39D6D0;
   --white: #F0F6FF;
-  --white-dim: #8BA8C8;
+  --white-dim: #A5B5C8;
   --border: rgba(26,127,255,0.18);
   --glass: rgba(10,34,64,0.6);
 }
@@ -383,7 +384,127 @@ footer{position:relative;z-index:1;background:var(--blue-dark);border-top:1px so
   .sg{grid-template-columns:1fr;}
   .hsu-card{padding:24px 16px;}
 }
+
+/* ── ENTERPRISE REFINEMENT ── */
+body::before { opacity:.45; }
+nav { box-shadow:0 8px 30px rgba(0,0,0,.16); }
+.logo-mark { animation:none; border-radius:8px; clip-path:none; }
+.logo-mark::after { clip-path:none; border-radius:3px; width:13px; height:13px; }
+.logo-text { letter-spacing:.035em; }
+.hero-bg { background:radial-gradient(ellipse 75% 55% at 50% 0%,rgba(23,105,210,.25) 0%,transparent 68%); }
+.orb { opacity:.45; }
+.hero-badge { border-radius:5px; letter-spacing:.08em; background:rgba(57,214,208,.06); border-color:rgba(57,214,208,.28); }
+.hero-title { letter-spacing:-.04em; max-width:1050px; }
+.btn-p,.btn-o { border-radius:4px; letter-spacing:.045em; }
+.btn-o { color:var(--white); border-color:rgba(114,196,255,.65); }
+.btn-o:hover { background:rgba(57,214,208,.08); border-color:var(--lime); }
+.stats-bar { border-radius:6px; background:rgba(10,23,40,.78); }
+.si { padding:25px 20px; }
+.sn { color:var(--blue-glow); font-size:clamp(1.3rem,2.3vw,2rem); }
+.sl { letter-spacing:.07em; }
+.stag { color:var(--blue-glow); letter-spacing:.12em; }
+.stag::before { background:var(--blue-glow); }
+.card,.sc,.cmethod,.cform { border-radius:7px; backdrop-filter:none; background:rgba(12,29,49,.78); }
+.card:hover,.sc:hover { transform:translateY(-2px); box-shadow:0 14px 32px rgba(0,0,0,.18); }
+.ci,.mico { border-radius:6px; }
+.sc.hl { border-color:rgba(57,214,208,.24); background:rgba(57,214,208,.035); }
+.stg.lg,.sp.lg { color:var(--lime); }
+.nb { border-radius:8px; background:linear-gradient(120deg,rgba(23,105,210,.16),rgba(57,214,208,.035)); border-color:rgba(114,196,255,.2); }
+.noc-st { border-radius:4px; color:var(--lime); border-color:rgba(57,214,208,.25); background:rgba(57,214,208,.04); }
+.snum { border-radius:8px; }
+.bdgs .bdg { border-radius:4px; color:var(--blue-glow); }
+.fsub,.hsu-convert { border-radius:5px; }
+.fg input,.fg textarea,.fg select { border-radius:5px; }
+footer { background:#081321; }
+@media (prefers-reduced-motion: reduce) {
+  *,*::before,*::after { animation-duration:.01ms !important; animation-iteration-count:1 !important; scroll-behavior:auto !important; transition-duration:.01ms !important; }
+}
+
+
+/* Refinamento visual: menos efeitos decorativos, mais clareza e leitura técnica */
+:root {
+  --ink: #142b40;
+  --blue: #1769aa;
+  --cyan: #2d91b9;
+}
+.hero-bg { opacity: .35 !important; }
+.orb { opacity: .12 !important; filter: blur(70px) !important; }
+.hero-title { letter-spacing: -.035em !important; }
+.hero-sub, .sdesc { max-width: 760px; line-height: 1.75 !important; }
+.card, .sc {
+  box-shadow: 0 5px 22px rgba(13, 39, 61, .055) !important;
+  transition: border-color .18s ease, box-shadow .18s ease, transform .18s ease !important;
+}
+.card:hover, .sc:hover {
+  transform: translateY(-2px) !important;
+  box-shadow: 0 10px 28px rgba(13, 39, 61, .09) !important;
+}
+.ci, .sico, .dico, .ticon, .hsu-logo-box, .mico {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+}
+.ci svg, .sico svg, .dico svg, .ticon svg, .hsu-logo-box svg, .mico svg {
+  width: 25px; height: 25px; stroke-width: 1.7;
+}
+.ci, .sico { color: #2877a8 !important; }
+.service-whatsapp {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 18px;
+  color: #1769aa;
+  font-size: .84rem;
+  font-weight: 650;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(23,105,170,.3);
+  padding: 0 0 5px;
+  transition: color .18s ease, border-color .18s ease;
+}
+.service-whatsapp:hover { color: #0b4b7d; border-color: currentColor; }
+.service-whatsapp svg { width: 15px; height: 15px; }
+.card, .sc { display: flex; flex-direction: column; align-items: flex-start; }
+.card .service-whatsapp, .sc .service-whatsapp { margin-top: auto; padding-top: 18px; }
+.hcell svg { width: 15px; height: 15px; stroke-width: 1.4; }
+
+
+/* Conversão e acabamento visual */
+.btn-o {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-decoration: none;
+}
+.btn-o svg { width: 16px; height: 16px; }
+.noc-cta { color: #dcecf7; border-color: rgba(220,236,247,.45); }
+.whatsapp-float {
+  position: fixed;
+  z-index: 999;
+  right: 22px;
+  bottom: 22px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 17px;
+  border-radius: 5px;
+  color: #fff;
+  background: #176b55;
+  box-shadow: 0 8px 26px rgba(10,35,31,.22);
+  font-size: .88rem;
+  font-weight: 650;
+  text-decoration: none;
+  transition: background .18s ease, transform .18s ease;
+}
+.whatsapp-float:hover { background: #105541; transform: translateY(-2px); }
+.whatsapp-float svg { width: 19px; height: 19px; }
+@media (max-width: 560px) {
+  .whatsapp-float { right: 12px; bottom: 12px; padding: 12px 14px; }
+  .whatsapp-float span { font-size: .8rem; }
+}
+
 </style>
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
 </head>
 <body>
 
@@ -399,7 +520,7 @@ footer{position:relative;z-index:1;background:var(--blue-dark);border-top:1px so
     <li class="has-drop">
       <a id="nl-ferramentas" onclick="goTo('ferramentas')">Ferramentas <span class="drop-arrow">▼</span></a>
       <div class="dropdown">
-        <a onclick="goTo('ferramentas');openTool('hsu')"><span class="dico">📡</span> Huawei Serial Utility</a>
+        <a onclick="goTo('ferramentas');openTool('hsu')"><span class="dico"><i data-lucide="radio-tower" aria-hidden="true"></i></span> Huawei Serial Utility</a>
       </div>
     </li>
     <li><a id="nl-sobre"    onclick="goTo('sobre')">Sobre Nós</a></li>
@@ -410,14 +531,14 @@ footer{position:relative;z-index:1;background:var(--blue-dark);border-top:1px so
 
 <!-- MOBILE MENU -->
 <div class="mmenu" id="mmenu">
-  <a onclick="goTo('hero');closeMenu()">🏠 Início</a>
-  <a onclick="goTo('servicos');closeMenu()">⚙️ Serviços</a>
+  <a onclick="goTo('hero');closeMenu()"><i data-lucide="house" aria-hidden="true"></i> Início</a>
+  <a onclick="goTo('servicos');closeMenu()"><i data-lucide="settings" aria-hidden="true"></i> Serviços</a>
   <div class="msep"></div>
-  <a onclick="goTo('ferramentas');closeMenu()">🛠️ Ferramentas</a>
-  <a class="msub" onclick="goTo('ferramentas');openTool('hsu');closeMenu()">📡 Huawei Serial Utility</a>
+  <a onclick="goTo('ferramentas');closeMenu()"><i data-lucide="wrench" aria-hidden="true"></i> Ferramentas</a>
+  <a class="msub" onclick="goTo('ferramentas');openTool('hsu');closeMenu()"><i data-lucide="radio-tower" aria-hidden="true"></i> Huawei Serial Utility</a>
   <div class="msep"></div>
-  <a onclick="goTo('sobre');closeMenu()">👥 Sobre Nós</a>
-  <a onclick="goTo('contato');closeMenu()">✉️ Contato</a>
+  <a onclick="goTo('sobre');closeMenu()"><i data-lucide="users" aria-hidden="true"></i> Sobre Nós</a>
+  <a onclick="goTo('contato');closeMenu()"><i data-lucide="mail" aria-hidden="true"></i> Contato</a>
 </div>
 
 <!-- ══════════════════════════════════
@@ -426,18 +547,18 @@ footer{position:relative;z-index:1;background:var(--blue-dark);border-top:1px so
 <div class="page" id="page-hero">
   <div class="hero-bg"></div>
   <div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div>
-  <div class="hero-badge"><span class="dot"></span> Your Network, Our Mission. </div>
-  <h1 class="hero-title">Redes<br>a Nível <span class="ac">Carrier Grade</span><br>para <span class="lm">Provedores</span> e Empresas</h1>
-  <p class="hero-sub">A Rio Networks oferece suporte técnico especializado, NOC 24 horas e consultoria estratégica para provedores de internet e empresas que exigem excelência em conectividade e segurança de rede.</p>
+  <div class="hero-badge"><span class="dot"></span> Engenharia de redes e infraestrutura crítica </div>
+  <h1 class="hero-title">Engenharia de redes<br>para operações que <span class="ac">não podem parar.</span></h1>
+  <p class="hero-sub">A Rio Networks apoia provedores e equipes de TI no projeto, implantação e suporte de redes. Entramos para resolver problemas técnicos, organizar a infraestrutura e preparar a operação para crescer.</p>
   <div class="hero-actions">
-    <button class="btn-p" onclick="goTo('servicos')">Ver Serviços →</button>
-    <button class="btn-o" onclick="goTo('contato')">Fale Conosco</button>
+    <button class="btn-p" onclick="goTo('servicos')">Conheça nossas soluções →</button>
+    <a class="btn-o" href="https://wa.me/5591993398600?text=Ol%C3%A1%2C%20Rio%20Networks.%20Quero%20conversar%20sobre%20uma%20demanda%20de%20redes." target="_blank" rel="noopener noreferrer">Fale com um especialista <i data-lucide="arrow-up-right" aria-hidden="true"></i></a>
   </div>
   <div class="stats-bar">
-    <div class="si"><div class="sn">24/7</div><div class="sl">NOC Ativo</div></div>
-    <div class="si"><div class="sn">99.9%</div><div class="sl">Uptime Garantido</div></div>
-    <div class="si"><div class="sn">+200</div><div class="sl">Clientes Atendidos</div></div>
-    <div class="si"><div class="sn">&lt;15min</div><div class="sl">Tempo de Resposta</div></div>
+    <div class="si"><div class="sn">BGP</div><div class="sl">Roteamento e peering</div></div>
+    <div class="si"><div class="sn">FTTH</div><div class="sl">Redes de acesso óptico</div></div>
+    <div class="si"><div class="sn">NOC</div><div class="sl">Monitoramento e operação</div></div>
+    <div class="si"><div class="sn">LAN/WAN</div><div class="sl">Infraestrutura corporativa</div></div>
   </div>
 </div>
 
@@ -448,54 +569,54 @@ footer{position:relative;z-index:1;background:var(--blue-dark);border-top:1px so
 
   <div class="ph">
     <div class="stag">Serviços para Provedores de Internet</div>
-    <h2 class="stitle">Profissionalize sua rede.<br><span class="lm">Escale sem limites.</span></h2>
-    <p class="sdesc">Soluções completas para ISPs de todos os tamanhos: desde provedores regionais em crescimento até grandes operadoras que precisam elevar o padrão da sua infraestrutura.</p>
+    <h2 class="stitle">Sua rede precisa funcionar.<br><span class="lm">A engenharia cuida do resto.</span></h2>
+    <p class="sdesc">Atendimento técnico para provedores de internet e empresas: projeto, configuração, diagnóstico e suporte para a infraestrutura de rede.</p>
   </div>
 
   <!-- Cards gerais -->
   <div class="cg">
-    <div class="card"><div class="ci">🖥️</div><div class="ct">NOC 24/7 Dedicado</div><div class="cd">Centro de operações de rede disponível ininterruptamente. Monitoramento proativo, detecção de incidentes e resposta imediata para manter sua rede sempre operante.</div></div>
-    <div class="card"><div class="ci">📡</div><div class="ct">Gestão de Roteamento</div><div class="cd">Otimização de BGP, peering estratégico, gerenciamento de ASN e ajuste fino de políticas de roteamento para máxima performance e resiliência.</div></div>
-    <div class="card"><div class="ci">🔒</div><div class="ct">Segurança e Anti-DDoS</div><div class="cd">Implementação de firewalls, mitigação de ataques DDoS, políticas de ACL e proteção de infraestrutura crítica para garantir a integridade dos seus serviços.</div></div>
-    <div class="card"><div class="ci">📊</div><div class="ct">Monitoramento & Observabilidade</div><div class="cd">Deploy de stacks de monitoramento com Zabbix, Grafana, SNMP e alertas inteligentes. Visibilidade total sobre sua infraestrutura em tempo real.</div></div>
-    <div class="card"><div class="ci">🏗️</div><div class="ct">Consultoria de Projeto</div><div class="cd">Planejamento e design de redes de acesso, backbone e distribuição. Da topologia ao cabeamento com os melhores padrões do mercado.</div></div>
-    <div class="card"><div class="ci">⚡</div><div class="ct">Suporte Técnico Avançado</div><div class="cd">Equipe especializada em Mikrotik, Cisco, Huawei, Juniper e mais. Resolução de problemas complexos com SLA garantido e registro completo de chamados.</div></div>
-    <div class="card"><div class="ci">🧑‍💻</div><div class="ct">Suporte ao Usuário Final</div><div class="cd">Helpdesk especializado para resolução de chamados técnicos dos seus assinantes. Atendimento remoto e por ticket com SLA garantido.</div></div>
-    <div class="card"><div class="ci">🌐</div><div class="ct">Infraestrutura LAN/WAN</div><div class="cd">Projeto e gestão de redes corporativas e de acesso. Switches, roteadores, Wi-Fi e VLANs configurados com padrões profissionais.</div></div>
-    <div class="card"><div class="ci">☁️</div><div class="ct">Cloud & Virtualização</div><div class="cd">Migração e gestão de ambientes em nuvem (AWS, Azure, GCP), virtualização com VMware/Proxmox e backup em nuvem para continuidade.</div></div>
+    <div class="card"><div class="ci"><i data-lucide="server" aria-hidden="true"></i></div><div class="ct">NOC 24/7 Dedicado</div><div class="cd">Monitoramento de equipamentos e serviços, análise de alertas e apoio na resposta a incidentes, conforme o escopo contratado.</div><a class="service-whatsapp" href="https://wa.me/5591993398600?text=Ol%C3%A1%2C%20Rio%20Networks%21%20Gostaria%20de%20conversar%20sobre%20NOC%2024/7%20Dedicado." target="_blank" rel="noopener noreferrer">Conversar sobre esta solução <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div>
+    <div class="card"><div class="ci"><i data-lucide="radio-tower" aria-hidden="true"></i></div><div class="ct">Gestão de Roteamento</div><div class="cd">Otimização de BGP, peering estratégico, gerenciamento de ASN e ajuste fino de políticas de roteamento para máxima performance e resiliência.</div><a class="service-whatsapp" href="https://wa.me/5591993398600?text=Ol%C3%A1%2C%20Rio%20Networks%21%20Gostaria%20de%20conversar%20sobre%20Gest%C3%A3o%20de%20Roteamento." target="_blank" rel="noopener noreferrer">Conversar sobre esta solução <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div>
+    <div class="card"><div class="ci"><i data-lucide="shield-check" aria-hidden="true"></i></div><div class="ct">Segurança e Anti-DDoS</div><div class="cd">Implementação de firewalls, mitigação de ataques DDoS, políticas de ACL e proteção de infraestrutura crítica para garantir a integridade dos seus serviços.</div><a class="service-whatsapp" href="https://wa.me/5591993398600?text=Ol%C3%A1%2C%20Rio%20Networks%21%20Gostaria%20de%20conversar%20sobre%20Seguran%C3%A7a%20e%20Anti-DDoS." target="_blank" rel="noopener noreferrer">Conversar sobre esta solução <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div>
+    <div class="card"><div class="ci"><i data-lucide="chart-no-axes-combined" aria-hidden="true"></i></div><div class="ct">Monitoramento & Observabilidade</div><div class="cd">Deploy de stacks de monitoramento com Zabbix, Grafana, SNMP e alertas inteligentes. Visibilidade total sobre sua infraestrutura em tempo real.</div><a class="service-whatsapp" href="https://wa.me/5591993398600?text=Ol%C3%A1%2C%20Rio%20Networks%21%20Gostaria%20de%20conversar%20sobre%20Monitoramento%20%26%20Observabilidade." target="_blank" rel="noopener noreferrer">Conversar sobre esta solução <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div>
+    <div class="card"><div class="ci"><i data-lucide="network" aria-hidden="true"></i></div><div class="ct">Consultoria de Projeto</div><div class="cd">Planejamento e design de redes de acesso, backbone e distribuição. Da topologia ao cabeamento com os melhores padrões do mercado.</div><a class="service-whatsapp" href="https://wa.me/5591993398600?text=Ol%C3%A1%2C%20Rio%20Networks%21%20Gostaria%20de%20conversar%20sobre%20Consultoria%20de%20Projeto." target="_blank" rel="noopener noreferrer">Conversar sobre esta solução <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div>
+    <div class="card"><div class="ci"><i data-lucide="zap" aria-hidden="true"></i></div><div class="ct">Suporte Técnico Avançado</div><div class="cd">Equipe especializada em Mikrotik, Cisco, Huawei, Juniper e mais. Resolução de problemas complexos com níveis de serviço definidos em contrato e registro completo de chamados.</div><a class="service-whatsapp" href="https://wa.me/5591993398600?text=Ol%C3%A1%2C%20Rio%20Networks%21%20Gostaria%20de%20conversar%20sobre%20Suporte%20T%C3%A9cnico%20Avan%C3%A7ado." target="_blank" rel="noopener noreferrer">Conversar sobre esta solução <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div>
+    <div class="card"><div class="ci"><i data-lucide="headset" aria-hidden="true"></i></div><div class="ct">Suporte ao Usuário Final</div><div class="cd">Helpdesk especializado para resolução de chamados técnicos dos seus assinantes. Atendimento remoto e por ticket com níveis de serviço definidos conforme o contrato.</div><a class="service-whatsapp" href="https://wa.me/5591993398600?text=Ol%C3%A1%2C%20Rio%20Networks%21%20Gostaria%20de%20conversar%20sobre%20Suporte%20ao%20Usu%C3%A1rio%20Final." target="_blank" rel="noopener noreferrer">Conversar sobre esta solução <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div>
+    <div class="card"><div class="ci"><i data-lucide="globe" aria-hidden="true"></i></div><div class="ct">Infraestrutura LAN/WAN</div><div class="cd">Projeto e gestão de redes corporativas e de acesso. Switches, roteadores, Wi-Fi e VLANs configurados com padrões profissionais.</div><a class="service-whatsapp" href="https://wa.me/5591993398600?text=Ol%C3%A1%2C%20Rio%20Networks%21%20Gostaria%20de%20conversar%20sobre%20Infraestrutura%20LAN/WAN." target="_blank" rel="noopener noreferrer">Conversar sobre esta solução <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div>
+    <div class="card"><div class="ci"><i data-lucide="cloud" aria-hidden="true"></i></div><div class="ct">Cloud & Virtualização</div><div class="cd">Migração e gestão de ambientes em nuvem (AWS, Azure, GCP), virtualização com VMware/Proxmox e backup em nuvem para continuidade.</div><a class="service-whatsapp" href="https://wa.me/5591993398600?text=Ol%C3%A1%2C%20Rio%20Networks%21%20Gostaria%20de%20conversar%20sobre%20Cloud%20%26%20Virtualiza%C3%A7%C3%A3o." target="_blank" rel="noopener noreferrer">Conversar sobre esta solução <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div>
   </div>
 
   <!-- Serviços técnicos especializados -->
   <div class="ph">
     <div class="stag">Protocolos & Configurações Especializadas</div>
-    <h3 class="stitle" style="font-size:clamp(1.6rem,3vw,2.4rem)">Cada camada da sua <span class="lm">infraestrutura</span></h3>
-    <p class="sdesc">Do protocolo de roteamento ao servidor de backup: dominamos as tecnologias que fazem um provedor profissional operar com excelência.</p>
+    <h3 class="stitle" style="font-size:clamp(1.6rem,3vw,2.4rem)">Atuação técnica, da borda ao <span class="lm">acesso</span></h3>
+    <p class="sdesc">Atuamos nos pontos que mais exigem conhecimento técnico: roteamento, autenticação, acesso óptico, segurança e monitoramento.</p>
   </div>
 
   <div class="sg">
-    <div class="sc"><div class="sh"><div class="stg">Roteamento</div><div class="sico">🌐</div></div><div class="sp">BGP</div><div class="sti">Border Gateway Protocol</div><div class="sde">Configuração correta dos anúncios dos seus prefixos IPv4 e IPv6 para seus upstreams e aplicação de políticas de roteamento adequadas nas rotas recebidas, determinando a qualidade do seu provedor.</div><div class="stags"><span>IPv4</span><span>IPv6</span><span>ASN</span><span>Peering</span></div></div>
+    <div class="sc"><div class="sh"><div class="stg">Roteamento</div><div class="sico"><i data-lucide="globe" aria-hidden="true"></i></div></div><div class="sp">BGP</div><div class="sti">Border Gateway Protocol</div><div class="sde">Configuração correta dos anúncios dos seus prefixos IPv4 e IPv6 para seus upstreams e aplicação de políticas de roteamento adequadas nas rotas recebidas, determinando a qualidade do seu provedor.</div><div class="stags"><span>IPv4</span><span>IPv6</span><span>ASN</span><span>Peering</span></div><a class="service-whatsapp" href="https://wa.me/5591993398600?text=Ol%C3%A1%2C%20Rio%20Networks%21%20Gostaria%20de%20solicitar%20uma%20avalia%C3%A7%C3%A3o%20para%20BGP." target="_blank" rel="noopener noreferrer">Solicitar avaliação <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div>
 
-    <div class="sc"><div class="sh"><div class="stg">Autenticação</div><div class="sico">🔑</div></div><div class="sp">BNG · BRAS</div><div class="sti">BNG | BRAS | PPPoE Server</div><div class="sde">Autenticação de seus assinantes de forma mais simples possível e com as redundâncias necessárias, priorizando estabilidade, escalabilidade e integração com sistemas existentes.</div><div class="stags"><span>PPPoE</span><span>RADIUS</span><span>HA</span><span>Escalável</span></div></div>
+    <div class="sc"><div class="sh"><div class="stg">Autenticação</div><div class="sico"><i data-lucide="key-round" aria-hidden="true"></i></div></div><div class="sp">BNG · BRAS</div><div class="sti">BNG | BRAS | PPPoE Server</div><div class="sde">Autenticação de seus assinantes de forma mais simples possível e com as redundâncias necessárias, priorizando estabilidade, escalabilidade e integração com sistemas existentes.</div><div class="stags"><span>PPPoE</span><span>RADIUS</span><span>HA</span><span>Escalável</span></div><a class="service-whatsapp" href="https://wa.me/5591993398600?text=Ol%C3%A1%2C%20Rio%20Networks%21%20Gostaria%20de%20solicitar%20uma%20avalia%C3%A7%C3%A3o%20para%20BNG%20%C2%B7%20BRAS." target="_blank" rel="noopener noreferrer">Solicitar avaliação <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div>
 
-    <div class="sc"><div class="sh"><div class="stg">Endereçamento</div><div class="sico">🗂️</div></div><div class="sp">CGNAT</div><div class="sti">Carrier-Grade NAT</div><div class="sde">Configuração de servidor CGNAT para melhor aproveitamento dos endereços IPv4, garantindo continuidade do crescimento da base de clientes sem comprometer a qualidade dos serviços.</div><div class="stags"><span>IPv4</span><span>NAT444</span><span>PCP</span><span>DS-Lite</span></div></div>
+    <div class="sc"><div class="sh"><div class="stg">Endereçamento</div><div class="sico"><i data-lucide="layers" aria-hidden="true"></i></div></div><div class="sp">CGNAT</div><div class="sti">Carrier-Grade NAT</div><div class="sde">Configuração de servidor CGNAT para melhor aproveitamento dos endereços IPv4, garantindo continuidade do crescimento da base de clientes sem comprometer a qualidade dos serviços.</div><div class="stags"><span>IPv4</span><span>NAT444</span><span>PCP</span><span>DS-Lite</span></div><a class="service-whatsapp" href="https://wa.me/5591993398600?text=Ol%C3%A1%2C%20Rio%20Networks%21%20Gostaria%20de%20solicitar%20uma%20avalia%C3%A7%C3%A3o%20para%20CGNAT." target="_blank" rel="noopener noreferrer">Solicitar avaliação <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div>
 
-    <div class="sc"><div class="sh"><div class="stg">Resolução</div><div class="sico">🔍</div></div><div class="sp">DNS</div><div class="sti">Domain Name System</div><div class="sde">Servidor DNS recursivo local para resolução mais rápida de endereços, causando percepção de aumento de velocidade para seus assinantes.</div><div class="stags"><span>Recursivo</span><span>Cache</span><span>DNSSEC</span><span>Latência</span></div></div>
+    <div class="sc"><div class="sh"><div class="stg">Resolução</div><div class="sico"><i data-lucide="search" aria-hidden="true"></i></div></div><div class="sp">DNS</div><div class="sti">Domain Name System</div><div class="sde">Servidor DNS recursivo local para resolução mais rápida de endereços, causando percepção de aumento de velocidade para seus assinantes.</div><div class="stags"><span>Recursivo</span><span>Cache</span><span>DNSSEC</span><span>Latência</span></div><a class="service-whatsapp" href="https://wa.me/5591993398600?text=Ol%C3%A1%2C%20Rio%20Networks%21%20Gostaria%20de%20solicitar%20uma%20avalia%C3%A7%C3%A3o%20para%20DNS." target="_blank" rel="noopener noreferrer">Solicitar avaliação <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div>
 
-    <div class="sc"><div class="sh"><div class="stg">Roteamento Dinâmico</div><div class="sico">🔄</div></div><div class="sp">OSPF</div><div class="sti">Open Shortest Path First</div><div class="sde">Protocolo de roteamento dinâmico que oferece redundância e balanceamento em rotas de backbone, aumentando a capacidade e resiliência da sua rede.</div><div class="stags"><span>IGP</span><span>Backbone</span><span>Redundância</span><span>ECMP</span></div></div>
+    <div class="sc"><div class="sh"><div class="stg">Roteamento Dinâmico</div><div class="sico"><i data-lucide="refresh-cw" aria-hidden="true"></i></div></div><div class="sp">OSPF</div><div class="sti">Open Shortest Path First</div><div class="sde">Protocolo de roteamento dinâmico que oferece redundância e balanceamento em rotas de backbone, aumentando a capacidade e resiliência da sua rede.</div><div class="stags"><span>IGP</span><span>Backbone</span><span>Redundância</span><span>ECMP</span></div><a class="service-whatsapp" href="https://wa.me/5591993398600?text=Ol%C3%A1%2C%20Rio%20Networks%21%20Gostaria%20de%20solicitar%20uma%20avalia%C3%A7%C3%A3o%20para%20OSPF." target="_blank" rel="noopener noreferrer">Solicitar avaliação <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div>
 
-    <div class="sc"><div class="sh"><div class="stg">Transporte</div><div class="sico">🚇</div></div><div class="sp">MPLS</div><div class="sti">Multiprotocol Label Switching</div><div class="sde">Configuração de túneis (VPN) através do mecanismo MPLS para entrega transparente de dados, ideal para transportes LAN2LAN entre sites e clientes corporativos.</div><div class="stags"><span>L2VPN</span><span>L3VPN</span><span>LAN2LAN</span><span>VPLS</span></div></div>
+    <div class="sc"><div class="sh"><div class="stg">Transporte</div><div class="sico"><i data-lucide="route" aria-hidden="true"></i></div></div><div class="sp">MPLS</div><div class="sti">Multiprotocol Label Switching</div><div class="sde">Configuração de túneis (VPN) através do mecanismo MPLS para entrega transparente de dados, ideal para transportes LAN2LAN entre sites e clientes corporativos.</div><div class="stags"><span>L2VPN</span><span>L3VPN</span><span>LAN2LAN</span><span>VPLS</span></div><a class="service-whatsapp" href="https://wa.me/5591993398600?text=Ol%C3%A1%2C%20Rio%20Networks%21%20Gostaria%20de%20solicitar%20uma%20avalia%C3%A7%C3%A3o%20para%20MPLS." target="_blank" rel="noopener noreferrer">Solicitar avaliação <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div>
 
-    <div class="sc"><div class="sh"><div class="stg">Acesso FTTH</div><div class="sico">💡</div></div><div class="sp">OLT</div><div class="sti">Optical Line Terminal</div><div class="sde">Configuração correta de OLT para tecnologia FTTH, garantindo melhor desempenho, provisionamento eficiente de ONUs e proteção da sua rede de acesso óptico.</div><div class="stags"><span>GPON</span><span>XGS-PON</span><span>ONU</span><span>FTTH</span></div></div>
+    <div class="sc"><div class="sh"><div class="stg">Acesso FTTH</div><div class="sico"><i data-lucide="lightbulb" aria-hidden="true"></i></div></div><div class="sp">OLT</div><div class="sti">Optical Line Terminal</div><div class="sde">Configuração correta de OLT para tecnologia FTTH, garantindo melhor desempenho, provisionamento eficiente de ONUs e proteção da sua rede de acesso óptico.</div><div class="stags"><span>GPON</span><span>XGS-PON</span><span>ONU</span><span>FTTH</span></div><a class="service-whatsapp" href="https://wa.me/5591993398600?text=Ol%C3%A1%2C%20Rio%20Networks%21%20Gostaria%20de%20solicitar%20uma%20avalia%C3%A7%C3%A3o%20para%20OLT." target="_blank" rel="noopener noreferrer">Solicitar avaliação <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div>
 
-    <div class="sc"><div class="sh"><div class="stg">Wireless</div><div class="sico">📶</div></div><div class="sp">AP · Hotspot</div><div class="sti">Access Point | Hotspot</div><div class="sde">Redes MESH ideais para projetos específicos como hotéis, restaurantes ou eventos, com configuração otimizada para cada ambiente e gerência centralizada.</div><div class="stags"><span>MESH</span><span>Wi-Fi 6</span><span>Captive Portal</span><span>VLAN</span></div></div>
+    <div class="sc"><div class="sh"><div class="stg">Wireless</div><div class="sico"><i data-lucide="wifi" aria-hidden="true"></i></div></div><div class="sp">AP · Hotspot</div><div class="sti">Access Point | Hotspot</div><div class="sde">Redes MESH ideais para projetos específicos como hotéis, restaurantes ou eventos, com configuração otimizada para cada ambiente e gerência centralizada.</div><div class="stags"><span>MESH</span><span>Wi-Fi 6</span><span>Captive Portal</span><span>VLAN</span></div><a class="service-whatsapp" href="https://wa.me/5591993398600?text=Ol%C3%A1%2C%20Rio%20Networks%21%20Gostaria%20de%20solicitar%20uma%20avalia%C3%A7%C3%A3o%20para%20AP%20%C2%B7%20Hotspot." target="_blank" rel="noopener noreferrer">Solicitar avaliação <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div>
 
-    <div class="sc"><div class="sh"><div class="stg">Roteamento</div><div class="sico">📋</div></div><div class="sp">IRR</div><div class="sti">Internet Routing Registry</div><div class="sde">Facilita o anúncio de novos prefixos para seus upstreams, permitindo atualizações automáticas quando necessário anunciar novos prefixos ao ecossistema da internet.</div><div class="stags"><span>RADB</span><span>Route Objects</span><span>AS-SET</span><span>Filtros</span></div></div>
+    <div class="sc"><div class="sh"><div class="stg">Roteamento</div><div class="sico"><i data-lucide="clipboard-list" aria-hidden="true"></i></div></div><div class="sp">IRR</div><div class="sti">Internet Routing Registry</div><div class="sde">Facilita o anúncio de novos prefixos para seus upstreams, permitindo atualizações automáticas quando necessário anunciar novos prefixos ao ecossistema da internet.</div><div class="stags"><span>RADB</span><span>Route Objects</span><span>AS-SET</span><span>Filtros</span></div><a class="service-whatsapp" href="https://wa.me/5591993398600?text=Ol%C3%A1%2C%20Rio%20Networks%21%20Gostaria%20de%20solicitar%20uma%20avalia%C3%A7%C3%A3o%20para%20IRR." target="_blank" rel="noopener noreferrer">Solicitar avaliação <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div>
 
-    <div class="sc hl"><div class="sh"><div class="stg lg">Segurança</div><div class="sico">🛡️</div></div><div class="sp lg">RPKI</div><div class="sti">Resource Public Key Infrastructure</div><div class="sde">Validação de Autorização de Origem de Rota (ROA) protegida através de chaves criptográficas para detentores de ASN, protegendo contra sequestro de prefixos.</div><div class="stags"><span>ROA</span><span>BGPsec</span><span>ASN</span><span>Criptografia</span></div></div>
+    <div class="sc hl"><div class="sh"><div class="stg lg">Segurança</div><div class="sico"><i data-lucide="shield-check" aria-hidden="true"></i></div></div><div class="sp lg">RPKI</div><div class="sti">Resource Public Key Infrastructure</div><div class="sde">Validação de Autorização de Origem de Rota (ROA) protegida através de chaves criptográficas para detentores de ASN, protegendo contra sequestro de prefixos.</div><div class="stags"><span>ROA</span><span>BGPsec</span><span>ASN</span><span>Criptografia</span></div><a class="service-whatsapp" href="https://wa.me/5591993398600?text=Ol%C3%A1%2C%20Rio%20Networks%21%20Gostaria%20de%20solicitar%20uma%20avalia%C3%A7%C3%A3o%20para%20RPKI." target="_blank" rel="noopener noreferrer">Solicitar avaliação <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div>
 
-    <div class="sc"><div class="sh"><div class="stg">Monitoramento</div><div class="sico">📊</div></div><div class="sp">Zabbix · Grafana</div><div class="sti">Monitoramento & Dashboards</div><div class="sde">Instalação e configuração de servidores de monitoramento por SNMP para acompanhamento completo dos seus equipamentos, com dashboards visuais e alertas inteligentes.</div><div class="stags"><span>SNMP</span><span>Alertas</span><span>Dashboards</span><span>Relatórios</span></div></div>
+    <div class="sc"><div class="sh"><div class="stg">Monitoramento</div><div class="sico"><i data-lucide="chart-no-axes-combined" aria-hidden="true"></i></div></div><div class="sp">Zabbix · Grafana</div><div class="sti">Monitoramento & Dashboards</div><div class="sde">Instalação e configuração de servidores de monitoramento por SNMP para acompanhamento completo dos seus equipamentos, com dashboards visuais e alertas inteligentes.</div><div class="stags"><span>SNMP</span><span>Alertas</span><span>Dashboards</span><span>Relatórios</span></div><a class="service-whatsapp" href="https://wa.me/5591993398600?text=Ol%C3%A1%2C%20Rio%20Networks%21%20Gostaria%20de%20solicitar%20uma%20avalia%C3%A7%C3%A3o%20para%20Zabbix%20%C2%B7%20Grafana." target="_blank" rel="noopener noreferrer">Solicitar avaliação <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div>
 
-    <div class="sc"><div class="sh"><div class="stg">Continuidade</div><div class="sico">💾</div></div><div class="sp">Backup</div><div class="sti">Servidor de Backup</div><div class="sde">Implementação de servidores de backup locais em Linux com integração cloud, mantendo redundância completa e políticas de retenção para seus dados críticos.</div><div class="stags"><span>Linux</span><span>Cloud</span><span>Redundância</span><span>Retenção</span></div></div>
+    <div class="sc"><div class="sh"><div class="stg">Continuidade</div><div class="sico"><i data-lucide="database" aria-hidden="true"></i></div></div><div class="sp">Backup</div><div class="sti">Servidor de Backup</div><div class="sde">Implementação de servidores de backup locais em Linux com integração cloud, mantendo redundância completa e políticas de retenção para seus dados críticos.</div><div class="stags"><span>Linux</span><span>Cloud</span><span>Redundância</span><span>Retenção</span></div><a class="service-whatsapp" href="https://wa.me/5591993398600?text=Ol%C3%A1%2C%20Rio%20Networks%21%20Gostaria%20de%20solicitar%20uma%20avalia%C3%A7%C3%A3o%20para%20Backup." target="_blank" rel="noopener noreferrer">Solicitar avaliação <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div>
   </div>
 
   <!-- NOC Banner -->
@@ -504,9 +625,10 @@ footer{position:relative;z-index:1;background:var(--blue-dark);border-top:1px so
       <div class="noc-st"><span class="dot"></span> Centro de Operações Online</div>
       <h3>NOC <span>24/7</span> — Sua rede nunca dorme.</h3>
       <p>Nossa central de operações monitora sua infraestrutura continuamente, identificando e resolvendo incidentes antes que afetem seus clientes.</p>
+      <a class="service-whatsapp noc-cta" href="https://wa.me/5591993398600?text=Ol%C3%A1%2C%20Rio%20Networks.%20Quero%20entender%20como%20funciona%20o%20servi%C3%A7o%20de%20NOC." target="_blank" rel="noopener noreferrer">Conversar sobre operação e monitoramento <i data-lucide="arrow-up-right" aria-hidden="true"></i></a>
       <div class="ubar">
         <div class="ub"></div><div class="ub"></div><div class="ub"></div><div class="ub"></div><div class="ub"></div><div class="ub"></div><div class="ub"></div><div class="ub"></div><div class="ub"></div><div class="ub"></div><div class="ub"></div><div class="ub p"></div><div class="ub"></div><div class="ub"></div><div class="ub"></div><div class="ub"></div><div class="ub"></div><div class="ub"></div><div class="ub"></div><div class="ub"></div><div class="ub"></div><div class="ub"></div><div class="ub"></div><div class="ub"></div><div class="ub"></div><div class="ub"></div><div class="ub"></div><div class="ub"></div><div class="ub"></div><div class="ub"></div>
-        <span class="ul">99.96% uptime — 30 dias</span>
+        <span class="ul">Monitoramento, indicadores e histórico operacional</span>
       </div>
     </div>
     <button class="btn-o" onclick="goTo('contato')">Contratar NOC →</button>
@@ -540,7 +662,7 @@ footer{position:relative;z-index:1;background:var(--blue-dark);border-top:1px so
   <!-- TABS -->
   <div class="tools-tabs">
     <div class="tool-tab active-tool" id="tab-hsu" onclick="openTool('hsu')">
-      <span class="ticon">📡</span>
+      <span class="ticon"><i data-lucide="radio-tower" aria-hidden="true"></i></span>
       <span>Huawei Serial Utility</span>
     </div>
     <!-- Futuras ferramentas podem ser adicionadas aqui -->
@@ -552,7 +674,7 @@ footer{position:relative;z-index:1;background:var(--blue-dark);border-top:1px so
       <div class="hsu-card">
 
         <div class="hsu-head">
-          <div class="hsu-logo-box">📡</div>
+          <div class="hsu-logo-box"><i data-lucide="radio-tower" aria-hidden="true"></i></div>
           <div class="hsu-head-text">
             <h2>Huawei Serial Utility</h2>
             <span>BY RIO NETWORKS v1.5</span>
@@ -604,8 +726,8 @@ footer{position:relative;z-index:1;background:var(--blue-dark);border-top:1px so
 <div class="page" id="page-sobre">
   <div class="ph">
     <div class="stag">Sobre Nós</div>
-    <h2 class="stitle">Quem está por trás<br>da <span class="lm">Rio Networks</span></h2>
-    <p class="sdesc">Empresa brasileira especializada em redes e infraestrutura de TI, fundada por profissionais com mais de uma década de experiência no mercado de telecomunicações e provedores de internet.</p>
+    <h2 class="stitle">Engenharia aplicada.<br><span class="lm">Compromisso com a operação.</span></h2>
+    <p class="sdesc">A Rio Networks atua com engenharia de redes, infraestrutura de telecomunicações e suporte técnico especializado. Trabalhamos lado a lado com equipes de TI e provedores para planejar, documentar, otimizar e manter ambientes de missão crítica.</p>
   </div>
   <div class="agrid">
     <div class="avis"><div class="hgrid" id="hexGrid"></div></div>
@@ -619,10 +741,10 @@ footer{position:relative;z-index:1;background:var(--blue-dark);border-top:1px so
     </div>
   </div>
   <div class="stats-bar" style="max-width:860px;width:100%">
-    <div class="si"><div class="sn">+10</div><div class="sl">Anos de Experiência</div></div>
-    <div class="si"><div class="sn">+200</div><div class="sl">Clientes Ativos</div></div>
-    <div class="si"><div class="sn">15+</div><div class="sl">Estados Atendidos</div></div>
-    <div class="si"><div class="sn">100%</div><div class="sl">Foco em Resultado</div></div>
+    <div class="si"><div class="sn">01</div><div class="sl">Diagnóstico técnico</div></div>
+    <div class="si"><div class="sn">02</div><div class="sl">Projeto e planejamento</div></div>
+    <div class="si"><div class="sn">03</div><div class="sl">Implantação controlada</div></div>
+    <div class="si"><div class="sn">04</div><div class="sl">Operação e melhoria contínua</div></div>
   </div>
 </div>
 
@@ -633,14 +755,14 @@ footer{position:relative;z-index:1;background:var(--blue-dark);border-top:1px so
   <div class="ph">
     <div class="stag">Contato</div>
     <h2 class="stitle">Vamos conversar sobre<br>seu <span class="ac">projeto</span>?</h2>
-    <p class="sdesc">Nossa equipe técnica está pronta para entender suas necessidades. Resposta garantida em até 15 minutos em horário comercial.</p>
+    <p class="sdesc">Nossa equipe técnica está pronta para entender suas necessidades. Conte à nossa equipe sobre o ambiente, os desafios e os objetivos do seu projeto. Vamos direcionar a conversa para a solução técnica mais adequada.</p>
   </div>
   <div class="clayout">
     <div class="cinfo">
-      <div class="cmethod"><div class="mico">📱</div><div><div class="mlbl">WhatsApp / Telefone</div><div class="mval">(91) 99339-8600</div></div></div>
-      <div class="cmethod"><div class="mico">✉️</div><div><div class="mlbl">E-mail</div><div class="mval">contato@rionetworks.com.br</div></div></div>
-      <div class="cmethod"><div class="mico">📍</div><div><div class="mlbl">Localização</div><div class="mval">Brasil — Atendimento Nacional</div></div></div>
-      <div class="cmethod"><div class="mico">🕐</div><div><div class="mlbl">Horário Comercial</div><div class="mval">Seg–Sex 08h–18h · NOC 24/7</div></div></div>
+      <div class="cmethod"><div class="mico"><i data-lucide="smartphone" aria-hidden="true"></i></div><div><div class="mlbl">WhatsApp / Telefone</div><div class="mval">(91) 99339-8600</div></div></div>
+      <div class="cmethod"><div class="mico"><i data-lucide="mail" aria-hidden="true"></i></div><div><div class="mlbl">E-mail</div><div class="mval">contato@rionetworks.com.br</div></div></div>
+      <div class="cmethod"><div class="mico"><i data-lucide="map-pin" aria-hidden="true"></i></div><div><div class="mlbl">Localização</div><div class="mval">Brasil — Atendimento Nacional</div></div></div>
+      <div class="cmethod"><div class="mico"><i data-lucide="clock-3" aria-hidden="true"></i></div><div><div class="mlbl">Horário Comercial</div><div class="mval">Seg–Sex 08h–18h · NOC 24/7</div></div></div>
       <div class="nb" style="padding:24px 28px">
         <div>
           <div class="noc-st" style="margin-bottom:12px;font-size:.68rem"><span class="dot"></span> Suporte de Emergência</div>
@@ -653,11 +775,11 @@ footer{position:relative;z-index:1;background:var(--blue-dark);border-top:1px so
       <h3 style="font-size:1.3rem;font-weight:800;margin-bottom:4px">Envie uma mensagem</h3>
       <p style="font-size:.85rem;color:var(--white-dim)">Preencha o formulário e retornaremos em breve.</p>
       <div class="frow">
-        <div class="fg"><label>Nome *</label><input type="text" placeholder="Seu nome completo"></div>
+        <div class="fg"><label>Nome *</label><input type="text" placeholder="Seu nome completo" autocomplete="name" required></div>
         <div class="fg"><label>Empresa</label><input type="text" placeholder="Nome da empresa"></div>
       </div>
       <div class="frow">
-        <div class="fg"><label>E-mail *</label><input type="email" placeholder="comercial@rionetworks.com.br"></div>
+        <div class="fg"><label>E-mail *</label><input type="email" placeholder="voce@empresa.com.br" autocomplete="email" required></div>
         <div class="fg"><label>WhatsApp</label><input type="tel" placeholder="(91) 99339-8600"></div>
       </div>
       <div class="fg">
@@ -672,7 +794,7 @@ footer{position:relative;z-index:1;background:var(--blue-dark);border-top:1px so
           <option>Outro</option>
         </select>
       </div>
-      <div class="fg"><label>Mensagem *</label><textarea placeholder="Descreva sua necessidade ou projeto..."></textarea></div>
+      <div class="fg"><label>Mensagem *</label><textarea placeholder="Descreva sua necessidade ou projeto..." required></textarea></div>
       <button class="fsub" id="formBtn" onclick="submitForm()">Enviar Mensagem →</button>
     </div>
   </div>
@@ -769,28 +891,41 @@ function hsuConverter() {
 
 /* ── FORM ── */
 function submitForm() {
-  var b = document.getElementById('formBtn');
-  b.textContent = '✓ Mensagem Enviada!';
-  b.style.background = 'linear-gradient(135deg,#1a7f00,#a8ff00)';
-  b.style.color = '#000';
-  setTimeout(function(){ b.textContent='Enviar Mensagem →'; b.style.background=''; b.style.color=''; }, 3500);
+  var form = document.querySelector('.cform');
+  var fields = form.querySelectorAll('input, select, textarea');
+  var nome = fields[0].value.trim();
+  var empresa = fields[1].value.trim();
+  var email = fields[2].value.trim();
+  var whatsapp = fields[3].value.trim();
+  var servico = fields[4].value;
+  var mensagem = fields[5].value.trim();
+  if (!nome || !email || !mensagem) {
+    alert('Preencha nome, e-mail e mensagem para continuar.');
+    return;
+  }
+  var texto = 'Olá, Rio Networks! Gostaria de conversar sobre uma demanda técnica.\n\n'
+    + 'Nome: ' + nome + '\nEmpresa: ' + (empresa || 'Não informada')
+    + '\nE-mail: ' + email + '\nWhatsApp: ' + (whatsapp || 'Não informado')
+    + '\nServiço: ' + (servico || 'A definir') + '\n\nMensagem: ' + mensagem;
+  var url = 'https://wa.me/5591993398600?text=' + encodeURIComponent(texto);
+  window.open(url, '_blank', 'noopener,noreferrer');
 }
 
 /* ── HEX GRID ── */
 function buildHex() {
   var c = document.getElementById('hexGrid');
   if (!c) return;
-  var em = ['🌐','📡','⚡','🔒','💡','🛡️','📊','🔧','☁️','🖥️','🔌','📶'];
   for (var i = 0; i < 42; i++) {
     var el = document.createElement('div');
     el.className = 'hcell';
     var r = Math.random();
-    if      (r > 0.85) { el.classList.add('hb'); el.textContent = em[i % em.length]; }
+    if      (r > 0.85) { el.classList.add('hb'); el.innerHTML = '<i data-lucide="network" aria-hidden="true"></i>'; }
     else if (r > 0.60) { el.classList.add('ha'); }
     el.style.setProperty('--del', (Math.random()*4).toFixed(1)+'s');
     el.style.setProperty('--d',   (3+Math.random()*4).toFixed(1)+'s');
     c.appendChild(el);
   }
+  if (window.lucide) window.lucide.createIcons();
 }
 
 /* ── INIT ── */
@@ -802,6 +937,7 @@ function buildHex() {
     document.getElementById('page-hero').style.display = 'flex';
     document.getElementById('nl-hero').classList.add('al');
     buildHex();
+    if (window.lucide) window.lucide.createIcons();
   }
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', init);
@@ -810,5 +946,7 @@ function buildHex() {
   }
 })();
 </script>
+<a class="whatsapp-float" href="https://wa.me/5591993398600?text=Ol%C3%A1%2C%20Rio%20Networks.%20Gostaria%20de%20conversar%20sobre%20uma%20solu%C3%A7%C3%A3o%20de%20redes." target="_blank" rel="noopener noreferrer" aria-label="Falar com a Rio Networks pelo WhatsApp"><i data-lucide="message-circle" aria-hidden="true"></i><span>Falar com um especialista</span></a>
+<script>if (window.lucide) window.lucide.createIcons();</script>
 </body>
 </html>
